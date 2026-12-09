@@ -58,6 +58,27 @@ const VTE_FORMAT_TEXT: c_int = 1;
 /// Clignotement du curseur forcé (`VTE_CURSOR_BLINK_ON`).
 const VTE_CURSOR_BLINK_ON: c_int = 1;
 
+/// Palette ANSI 16 couleurs (style Tango). Le bleu (4) et le bleu vif (12),
+/// illisibles sur fond sombre (dossiers de `ls`), sont remplacés par du violet.
+const PALETTE: [[u8; 3]; 16] = [
+    [0x2e, 0x34, 0x36], // 0 noir
+    [0xcc, 0x00, 0x00], // 1 rouge
+    [0x4e, 0x9a, 0x06], // 2 vert
+    [0xc4, 0xa0, 0x00], // 3 jaune
+    [0xad, 0x7f, 0xa8], // 4 bleu -> violet
+    [0x75, 0x50, 0x7b], // 5 magenta
+    [0x06, 0x98, 0x9a], // 6 cyan
+    [0xd3, 0xd7, 0xcf], // 7 blanc
+    [0x55, 0x57, 0x53], // 8 noir vif
+    [0xef, 0x29, 0x29], // 9 rouge vif
+    [0x8a, 0xe2, 0x34], // 10 vert vif
+    [0xfc, 0xe9, 0x4f], // 11 jaune vif
+    [0xc6, 0x9f, 0xe6], // 12 bleu vif -> violet clair
+    [0xad, 0x7f, 0xa8], // 13 magenta vif
+    [0x34, 0xe2, 0xe2], // 14 cyan vif
+    [0xee, 0xee, 0xec], // 15 blanc vif
+];
+
 /// Widget `VteTerminal` (thread principal GTK uniquement, cf. invariants).
 #[derive(Clone, Copy)]
 pub struct Term(*mut c_void);
@@ -107,7 +128,16 @@ impl Term {
                 vte_terminal_set_font(self.0, font);
                 pango_font_description_free(font);
             }
-            vte_terminal_set_colors(self.0, &fg, &bg, std::ptr::null(), 0);
+            let palette: Vec<GdkRGBA> = PALETTE
+                .iter()
+                .map(|c| GdkRGBA {
+                    red: f64::from(c[0]) / 255.0,
+                    green: f64::from(c[1]) / 255.0,
+                    blue: f64::from(c[2]) / 255.0,
+                    alpha: 1.0,
+                })
+                .collect();
+            vte_terminal_set_colors(self.0, &fg, &bg, palette.as_ptr(), palette.len());
             vte_terminal_set_scrollback_lines(self.0, c_long::from(style.scrollback));
             vte_terminal_set_cursor_blink_mode(self.0, VTE_CURSOR_BLINK_ON);
             vte_terminal_set_mouse_autohide(self.0, 1);

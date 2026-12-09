@@ -1,7 +1,7 @@
 {
   "name": "harakats-ui",
   "private": true,
-  "version": "1.0.9",
+  "version": "1.0.10",
   "type": "module",
   "scripts": {
     "dev": "vite --port 1420 --strictPort",

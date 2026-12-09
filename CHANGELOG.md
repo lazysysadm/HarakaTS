@@ -2,6 +2,9 @@
 
 Versions follow SemVer. The detailed history is in the table at the end of [MODE_D_EMPLOI.md](MODE_D_EMPLOI.md) (French) and [MODE_D_EMPLOI.en.md](MODE_D_EMPLOI.en.md).
 
+## 1.0.10
+- Terminal: dark blue (ANSI 4/12, e.g. `ls` directories) is now violet, readable on the dark background.
+
 ## 1.0.9
 - Settings → Known hosts: new "Clear all" button. It empties only HarakaTS's own file and keeps a `known_hosts.BAK` backup. `~/.ssh/known_hosts` is never touched.
 
