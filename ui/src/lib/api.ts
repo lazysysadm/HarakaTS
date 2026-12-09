@@ -519,9 +519,9 @@ export function message(e: unknown): string {
   );
 }
 
-// ---- M7 : imports depuis d'autres outils (ssh_config, Remmina, MobaXterm)
+// ---- M7 : imports depuis d'autres outils (ssh_config, Remmina)
 
-export type ExternalSource = "ssh_config" | "remmina" | "mobaxterm";
+export type ExternalSource = "ssh_config" | "remmina";
 
 /** Avertissement structuré : traduit côté UI via `import.warn.<code>`. */
 export interface ImportWarning {

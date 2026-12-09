@@ -1,4 +1,4 @@
-//! Imports externes (M7) : ssh_config, Remmina, MobaXterm. Fixtures anonymisées
+//! Imports externes (M7) : ssh_config, Remmina. Fixtures anonymisées
 //! sous `tests/fixtures/import/`. Règle testée : jamais de panique, rapport seul.
 
 #[allow(dead_code)]
@@ -9,8 +9,7 @@ use std::path::PathBuf;
 
 use haraka_core::import::ssh_config::{self, FsIncludes, IncludeProvider, NoIncludes};
 use haraka_core::import::{
-    self, ImportPlan, KeyMaterial, apply, apply_to_store, decode_text, mobaxterm, remmina,
-    summarize,
+    self, ImportPlan, KeyMaterial, apply, apply_to_store, decode_text, remmina, summarize,
 };
 use haraka_core::manage::validate_store;
 use haraka_core::{Store, vault::SecretField};
@@ -246,39 +245,6 @@ fn remmina_files() {
 }
 
 #[test]
-fn mobaxterm_sessions() {
-    let p = mobaxterm::parse(&read("mobaxterm/sessions.mxtsessions"));
-    let names: Vec<&str> = p.connections.iter().map(|c| c.name.as_str()).collect();
-    assert_eq!(
-        names,
-        ["Top server", "web 1", "web 1", "db"],
-        "{:?}",
-        p.warnings
-    );
-    let top = conn(&p, "Top server");
-    assert!(top.folder_path.is_empty());
-    assert_eq!(top.user.as_deref(), Some("root"));
-    let web = p
-        .connections
-        .iter()
-        .find(|c| c.host == "web1.example.net")
-        .unwrap();
-    assert_eq!(web.folder_path, ["Production", "Web"]);
-    assert_eq!(web.port, Some(2222));
-    assert_eq!(web.user, None, "<default> ignoré");
-    assert!(p.folders.contains(&vec!["Production".to_string()]));
-    assert!(
-        p.folders
-            .contains(&vec!["Production".to_string(), "DB".to_string()])
-    );
-    let codes = warn_codes(&p);
-    assert!(codes.contains(&"mxt_non_ssh"));
-    assert!(codes.contains(&"mxt_no_host"));
-    assert!(codes.contains(&"mxt_malformed"));
-    assert!(p.credentials.iter().all(|c| c.password_needs_reentry));
-}
-
-#[test]
 fn decode_text_variants() {
     assert_eq!(decode_text(b"\xef\xbb\xbfabc").0, "abc");
     let utf16: Vec<u8> = [0xFF, 0xFE]
@@ -374,7 +340,23 @@ fn apply_creates_folder_credentials_and_keeps_existing() {
 #[test]
 fn apply_names_collide_are_suffixed_and_secrets_encrypted() {
     use tempfile::tempdir;
-    let p = mobaxterm::parse(&read("mobaxterm/sessions.mxtsessions"));
+    let remmina_file = |name: &str, server: &str, user: &str, group: &str| {
+        (
+            format!("{name}.remmina"),
+            format!(
+                "[remmina]\nname={name}\nprotocol=SSH\nserver={server}\nusername={user}\npassword=ENC==\ngroup={group}\n"
+            ),
+        )
+    };
+    let p = remmina::parse(
+        &[
+            remmina_file("Top server", "top.example.net", "root", ""),
+            remmina_file("web 1", "web1.example.net:2222", "ops", "Production/Web"),
+            remmina_file("web 1", "web1b.example.net", "deploy", "Production/Web"),
+            remmina_file("db", "db.example.net", "postgres", "Production/DB"),
+        ],
+        HOME,
+    );
     let tmp = tempdir().unwrap();
     let dd = haraka_core::DataDir::open(tmp.path().join("d")).unwrap();
     let mut vault = common::create_vault(dd, common::MASTER_A);
@@ -451,7 +433,6 @@ fn all_parsers(bytes: &[u8]) {
         ssh_config::parse(&text, HOME, "/nonexistent", &mut NoIncludes),
         ssh_config::parse(&text, HOME, &dir.display().to_string(), &mut prov),
         remmina::parse(&[("f.remmina".into(), text.clone())], HOME),
-        mobaxterm::parse(&text),
     ];
     for plan in plans {
         let mut store = Store::new("v".into());

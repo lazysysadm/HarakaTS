@@ -2,7 +2,9 @@
   import { api, message } from "../api";
   import { appState } from "../state.svelte";
   import { estimate } from "../passphrase";
-  import { t } from "../i18n.svelte";
+  import { i18n, t } from "../i18n.svelte";
+  import { persistVaultLocale } from "./vaultLocale";
+  import LanguagePicker from "./LanguagePicker.svelte";
 
   let master = $state("");
   let confirm = $state("");
@@ -12,8 +14,14 @@
   async function submit() {
     appState.busy = true;
     appState.error = null;
+    const chosen = i18n.locale;
     try {
-      appState.status = await api.create(master, confirm, keyringCache);
+      const status = await api.create(master, confirm, keyringCache);
+      // La langue choisie ici devient celle du coffre. À enregistrer AVANT de
+      // publier le statut : dès qu'il passe à « unlocked », le tableau de bord
+      // s'affiche et `loadTree` relit la langue du coffre (course sinon).
+      await persistVaultLocale(() => api.settingsGet(), (s) => api.settingsSet(s), chosen);
+      appState.status = status;
       master = "";
       confirm = "";
     } catch (e) {
@@ -25,6 +33,7 @@
 </script>
 
 <section class="card">
+  <LanguagePicker />
   <h1>HarakaTS — {t("createvault.title")}</h1>
   <p class="muted">
     {t("createvault.intro")}

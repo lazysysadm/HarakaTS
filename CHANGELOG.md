@@ -2,6 +2,11 @@
 
 Versions follow SemVer. The detailed history is in the table at the end of [MODE_D_EMPLOI.md](MODE_D_EMPLOI.md) (French) and [MODE_D_EMPLOI.en.md](MODE_D_EMPLOI.en.md).
 
+## 1.0.11
+- Language picker on the vault creation and unlock screens: choose the interface language (fr, en, it, de, es, pt) from the very first start. The choice is saved in the vault settings, so it also applies to the native terminal windows.
+- Removed the import from a proprietary third-party (Windows) tool; supported imports are `~/.ssh/config` and Remmina.
+- Documentation cleaned up (README introduction, architecture and user guide).
+
 ## 1.0.10
 - Terminal: dark blue (ANSI 4/12, e.g. `ls` directories) is now violet, readable on the dark background.
 

@@ -166,8 +166,8 @@ meantime, the conflict is detected and the 3 choices work; no temp residue after
 ## M7 — Tunnels, multi-exec, imports, packaging (v1 finalization)  ✅ shipped (2026-11-21)
 
 > Deviations: `remmina.pref` (Remmina password decryption) not implemented — `needs_reentry`;
-> ssh_config `Match` / `ProxyCommand` flagged as unsupported; MobaXterm embedded keys not
-> imported; tunnels: no supervision of an errored tunnel, non-loopback bind warned but not
+> ssh_config `Match` / `ProxyCommand` flagged as unsupported;
+> tunnels: no supervision of an errored tunnel, non-loopback bind warned but not
 > blocked; no physical virgin machine in CI (manual acceptance §5.13 MODE_D_EMPLOI).
 
 **Scope**: everything else from the prompt + delivery.
@@ -180,7 +180,7 @@ meantime, the conflict is detected and the 3 choices work; no temp residue after
 - Opt-in session logging (0600, echo warning).
 - Imports: `~/.ssh/config` (Include, ProxyJump, IdentityFile → keys into the vault, wildcard
   hosts → folder defaults), `.remmina` (INI, `needs_reentry`, experimental best-effort with
-  provided remmina.pref), `.mxtsessions` (INI-like, `needs_reentry`); import reports, never a
+  provided remmina.pref); import reports, never a
   crash.
 - Packaging: **.deb + .rpm** (tauri bundler; AppImage removed, user decision of 2026-11-20),
   RPM dependencies verified via `rpm -qp --requires`, targets Fedora ≥ 42 / EL10 via EPEL /
@@ -192,7 +192,7 @@ meantime, the conflict is detected and the 3 choices work; no temp residue after
   EXPORT_FORMAT.en.md, up-to-date README.
 - **Tests**: L/R/D tunnels through the openssh container (real connection via tunnel, SOCKS5
   curl), multi-exec (2 sessions, same bytes), imports on real anonymized fixtures (complex
-  ssh config, .remmina, .mxtsessions), packages installed and launched on a clean machine
+  ssh config, .remmina), packages installed and launched on a clean machine
   (MODE_D_EMPLOI checklist).
 
 **v1 acceptance**: on a virgin Linux machine (KDE or without keyring), install the .deb

@@ -2109,7 +2109,7 @@ dependencies = [
 
 [[package]]
 name = "haraka-core"
-version = "1.0.10"
+version = "1.0.11"
 dependencies = [
  "argon2",
  "base64 0.22.1",
@@ -2133,7 +2133,7 @@ dependencies = [
 
 [[package]]
 name = "haraka-ssh"
-version = "1.0.10"
+version = "1.0.11"
 dependencies = [
  "base64 0.22.1",
  "haraka-core",
@@ -2155,7 +2155,7 @@ dependencies = [
 
 [[package]]
 name = "harakats"
-version = "1.0.10"
+version = "1.0.11"
 dependencies = [
  "arboard",
  "encoding_rs",
@@ -6988,7 +6988,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "1.0.10"
+version = "1.0.11"
 dependencies = [
  "haraka-core",
  "secrecy",

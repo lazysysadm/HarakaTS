@@ -239,7 +239,7 @@ DEK (256 bits, OsRng) ───────────────────�
   editor); OSC 52 payloads (clipboard) never enter it.
 - **Imports**: preview and keys stay in the backend; bounded key reading (64 KB, PRIVATE
   KEY header); hostile entries bounded (4 MiB, 16 KB/line, Include depth 8); never
-  modifies existing data; Remmina/MobaXterm passwords **not decrypted** (re-entry) — no
+  modifies existing data; Remmina passwords **not decrypted** (re-entry) — no
   decryption of third-party secrets.
 
 ### 7.4 Vault integrity (hardening)

@@ -8,9 +8,9 @@
 Gestionnaire de connexions distantes Linux (SSH + SFTP uniquement en v1) combinant :
 
 - **Arbre de connexions** : arbre de dossiers, héritage de propriétés, identifiants découplés ;
-- **MobaXterm** : terminal à onglets, panneau SFTP lié à la session, multi-exec, tunnels ;
-- **Remmina** : imports de configurations — **sans son défaut majeur** : ici les secrets
-  sont chiffrés dans un coffre portable, indépendants du keyring de la machine.
+- **Terminal et SFTP** : terminal à onglets, panneau SFTP lié à la session, multi-exec, tunnels ;
+- **Imports** : configurations ssh_config et Remmina ; les secrets sont chiffrés dans un
+  coffre portable, indépendant du keyring de la machine.
 
 **Critère d'acceptation n°1** : export sur profil A → import sur profil B vierge (autre
 répertoire de données, autre mot de passe maître) → toutes les connexions s'ouvrent avec
@@ -129,7 +129,7 @@ HarakaTS/
 │   │   ├── src/model/          # Folder, Connection, Credential, Macro, Settings, héritage
 │   │   ├── src/store/          # lecture/écriture atomique, backups, migrations schéma
 │   │   ├── src/export/         # bundle export/import, fusion UUID, stratégies conflit
-│   │   ├── src/importers/      # ssh_config, remmina, mobaxterm
+│   │   ├── src/importers/      # ssh_config, remmina
 │   │   ├── src/knownhosts/     # known_hosts interne + import système (entrées hashées)
 │   │   └── src/audit/          # journal d'audit local sans secrets
 │   └── haraka-ssh/             # backend de session SSH (dépend de haraka-core)
@@ -552,7 +552,7 @@ VTE passe par `paste_from` (confirmation unique, jamais sur le signal `commit`).
 
 ## 12. Imports
 
-> **Statut M7 : implémenté** — `crates/haraka-core/src/import/{mod,ssh_config,remmina,mobaxterm}.rs`
+> **Statut M7 : implémenté** — `crates/haraka-core/src/import/{mod,ssh_config,remmina}.rs`
 > (parseurs purs + planificateur + applicateur sur le `Store`), `src-tauri/src/import_external.rs`
 > (dialogue de fichiers, lecture des clés, **aperçu conservé côté backend** : 8 aperçus max, seuls des
 > compteurs/noms/avertissements structurés `{code, params}` vont à l'UI), applicateur : groupe
@@ -563,7 +563,6 @@ VTE passe par `paste_from` (confirmation unique, jamais sur le signal `commit`).
 |---|---|---|
 | `~/.ssh/config` | parseur maison testé (Host patterns + négation, `Include` glob, User, HostName, Port, IdentityFile, IdentitiesOnly, ProxyJump → chaîne de hops ; `Match` et `ProxyCommand` reportés, documenté). Les hôtes joker (`*`, `?`) deviennent des **défauts de dossier**, pas des connexions. | IdentityFile → clé lue et **importée dans le coffre** (chiffrée) ; passphrase inconnue → `needs_reentry` |
 | `.remmina` | parseur INI maison (`protocol=SSH`, server, username, ssh_tunnel_* → tunnels) ; champs inconnus ignorés sans erreur | `password=` chiffré par Remmina avec sa clé locale → **`needs_reentry` par défaut**. Option expérimentale M7 : déchiffrement best-effort si l'utilisateur fournit son `remmina.pref` (sa propre machine, son choix) |
-| `.mxtsessions` (MobaXterm) | parseur INI-like maison (sections Bookmarks, SubRep → dossiers, Login/Host/Port) | mots de passe chiffrés (schéma propriétaire MobaXterm) → **`needs_reentry`** ; déchiffrement non garanti, reporté |
 
 Règle commune : **un import ne plante jamais** sur un champ inconnu/corrompu ; il produit
 un rapport `{ importés, ignorés, secrets à ressaisir }` et une entrée d'audit. Les
@@ -589,7 +588,7 @@ secrets circulent **frontend → backend** uniquement quand l'utilisateur les sa
 | Transferts | `transfer_enqueue(specs, progress_channel)`, `transfer_pause/resume/cancel`, `transfer_list` |
 | Édition | `edit_open(connection_id, remote_path)` → contenu + temp path, `edit_conflict_resolve(choice)`, `edit_close` |
 | Tunnels | `tunnel_upsert/delete/start/stop`, `tunnel_list` (état live) |
-| Export/Import | `export_bundle(scope, passphrase, options)` (dialogue fichier natif via rfd, backend), `import_bundle_preview(path, passphrase)`, `import_bundle_apply(preview_id, strategy)`, `import_ssh_config`, `import_remmina`, `import_mobaxterm` |
+| Export/Import | `export_bundle(scope, passphrase, options)` (dialogue fichier natif via rfd, backend), `import_bundle_preview(path, passphrase)`, `import_bundle_apply(preview_id, strategy)`, `import_ssh_config`, `import_remmina` |
 | Host keys | `known_hosts_list`, `known_hosts_import_system`, `hostkey_prompt_respond(prompt_id, decision)` |
 | Divers | `settings_get/set` (sous-ensemble non secret), `macro_upsert/delete/run`, `audit_log_list`, `palette_search` |
 
@@ -693,7 +692,7 @@ dynamiques (pas de nonce possible) ; aucun script inline, aucune URL distante ch
 - Agent forwarding SSH (risque sécurité, décision documentée).
 - Drag-out de fichiers vers l'OS (limitation webview Tauri v2) ; UDP ASSOCIATE / BIND
   SOCKS5 ; hash distant standard SFTP (extension `check-file` seulement).
-- Déchiffrement des mots de passe MobaXterm / Remmina à l'import : `needs_reentry` par
+- Déchiffrement des mots de passe Remmina à l'import : `needs_reentry` par
   défaut (best-effort Remmina expérimental en M7).
 - Interpolation de secrets dans les macros ; enregistrement de session type asciinema.
 - Certificats SSH host/user (`PublicKeyOrCertificate` est prêt côté russh) : post-v1.

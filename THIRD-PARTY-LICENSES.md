@@ -842,11 +842,12 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### BSD 3-Clause &quot;New&quot; or &quot;Revised&quot; License
 
-Utilisé par : `curve25519-dalek 5.0.0`
+Utilisé par : `curve25519-dalek 5.1.0`
 
 ```text
 Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
 Copyright (c) 2016-2021 Henry de Valence. All rights reserved.
+Copyright (c) 2025-2026 The Beneficial AI Foundation. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -1320,7 +1321,7 @@ SOFTWARE.
 
 ### MIT License
 
-Utilisé par : `form_urlencoded 1.2.2`
+Utilisé par : `form_urlencoded 1.2.3`
 
 ```text
 Copyright (c) 2013-2016 The rust-url developers
@@ -1353,7 +1354,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT License
 
-Utilisé par : `idna 1.1.0`, `percent-encoding 2.3.2`, `url 2.5.8`
+Utilisé par : `idna 1.1.0`, `percent-encoding 2.3.2`, `url 2.5.9`
 
 ```text
 Copyright (c) 2013-2025 The rust-url developers
@@ -2711,7 +2712,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT License
 
-Utilisé par : `cookie 0.18.2`
+Utilisé par : `cookie 0.18.3`
 
 ```text
 Copyright (c) 2017 Sergio Benitez
@@ -5721,7 +5722,7 @@ SOFTWARE.
 
 ### MIT License
 
-Utilisé par : `haraka-core 1.0.3`, `haraka-ssh 1.0.3`, `harakats 1.0.3`, `xtask 1.0.3`, `brotli-decompressor 6.3.2`, `chrono 0.4.45`, `delegate 0.13.5`, `dlopen2 0.8.2`, `dlopen2_derive 0.4.3`, `dpi 0.1.2`, `md5 0.8.1`
+Utilisé par : `haraka-core 1.0.11`, `haraka-ssh 1.0.11`, `harakats 1.0.11`, `xtask 1.0.11`, `brotli-decompressor 6.3.2`, `chrono 0.4.45`, `delegate 0.13.5`, `dlopen2 0.8.2`, `dlopen2_derive 0.4.3`, `dpi 0.1.2`, `md5 0.8.1`
 
 ```text
 MIT License
@@ -5986,7 +5987,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT License
 
-Utilisé par : `adler2 2.0.1`, `anyhow 1.0.104`, `async-trait 0.1.92`, `camino 1.2.6`, `cargo-platform 0.1.9`, `cargo_metadata 0.19.2`, `curve25519-dalek-derive 0.1.1`, `displaydoc 0.2.7`, `dtoa 1.0.11`, `dyn-clone 1.0.20`, `endi 1.1.1`, `erased-serde 0.4.11`, `fastrand 2.5.0`, `group 0.14.0`, `itoa 1.0.19`, `lazy_static 1.5.1`, `linux-raw-sys 0.12.1`, `once_cell 1.21.4`, `ordered-stream 0.2.0`, `pin-project-lite 0.2.18`, `proc-macro-crate 1.3.1`, `proc-macro-crate 2.0.2`, `proc-macro2 1.0.107`, `quote 1.0.47`, `rustix 1.1.6`, `rustversion 1.0.23`, `semver 1.0.28`, `serde-untagged 0.1.9`, `serde 1.0.229`, `serde_bytes 0.11.19`, `serde_core 1.0.229`, `serde_derive 1.0.229`, `serde_derive_internals 0.29.1`, `serde_json 1.0.154`, `serde_repr 0.1.21`, `servo_arc 0.4.3`, `syn 1.0.109`, `syn 2.0.119`, `syn 3.0.10`, `thiserror-impl 1.0.69`, `thiserror-impl 2.0.21`, `thiserror 1.0.69`, `thiserror 2.0.21`, `typeid 1.0.3`, `unicode-ident 1.0.27`, `x11-dl 2.21.0`, `x11 2.21.0`, `zmij 1.0.23`
+Utilisé par : `adler2 2.0.1`, `anyhow 1.0.104`, `async-trait 0.1.92`, `camino 1.2.6`, `cargo-platform 0.1.9`, `cargo_metadata 0.19.2`, `curve25519-dalek-derive 0.1.1`, `displaydoc 0.2.7`, `dtoa 1.0.11`, `dyn-clone 1.0.20`, `endi 1.1.1`, `erased-serde 0.4.11`, `fastrand 2.5.0`, `group 0.14.0`, `itoa 1.0.19`, `lazy_static 1.5.1`, `linux-raw-sys 0.12.1`, `once_cell 1.21.4`, `ordered-stream 0.2.0`, `pin-project-lite 0.2.18`, `proc-macro-crate 1.3.1`, `proc-macro-crate 2.0.2`, `proc-macro2 1.0.107`, `quote 1.0.47`, `rustix 1.1.6`, `rustversion 1.0.23`, `semver 1.0.28`, `serde-untagged 0.1.9`, `serde 1.0.229`, `serde_bytes 0.11.19`, `serde_core 1.0.229`, `serde_derive 1.0.229`, `serde_derive_internals 0.29.1`, `serde_json 1.0.157`, `serde_repr 0.1.21`, `servo_arc 0.4.3`, `syn 1.0.109`, `syn 2.0.119`, `syn 3.0.10`, `thiserror-impl 1.0.69`, `thiserror-impl 2.0.21`, `thiserror 1.0.69`, `thiserror 2.0.21`, `typeid 1.0.3`, `unicode-ident 1.0.27`, `x11-dl 2.21.0`, `x11 2.21.0`, `zmij 1.0.23`
 
 ```text
 Permission is hereby granted, free of charge, to any

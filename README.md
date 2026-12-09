@@ -14,10 +14,9 @@
 
 **Created by LazySysAdmin.**
 
-Desktop remote-connection manager for Linux (SSH + SFTP in v1), in the spirit of
-Remmina / MobaXterm, with one central requirement: **encrypted, portable secrets**.
-An export re-imported on another machine recovers every password and key with no
-re-typing — unlike Remmina, whose secrets are tied to the local keyring.
+Desktop remote-connection manager for Linux (SSH + SFTP in v1), built around one central
+requirement: **encrypted, portable secrets**. An export re-imported on another machine
+recovers every password and key with no re-typing.
 
 ## Project status
 
@@ -25,8 +24,8 @@ re-typing — unlike Remmina, whose secrets are tied to the local keyring.
 export/import; inheritable connection tree; native GTK+VTE terminal; SFTP (two-pane
 browser, resumable transfers); remote editing (CodeMirror 6 / external editor, conflict
 detection); session bar, optional mRemoteNG-style terminal tabs with an on-demand SFTP panel, server
-status dots, lock-without-disconnect option; L/R/D tunnels; multi-exec (floating panel), macros, session logging; output colorization; imports of `~/.ssh/config`,
-Remmina and MobaXterm; UI in 6 languages (fr, en, it, de, es, pt); `.deb` and `.rpm` packages.
+status dots, lock-without-disconnect option; L/R/D tunnels; multi-exec (floating panel), macros, session logging; output colorization; imports of `~/.ssh/config`
+and Remmina; UI in 6 languages (fr, en, it, de, es, pt); `.deb` and `.rpm` packages.
 The code is built and tested in the Podman dev container
 (see [MODE_D_EMPLOI.md](MODE_D_EMPLOI.md) §4; step-by-step tutorial: [build_now.md](build_now.md));
 the v1 acceptance checklist is in §5.13 of the guide.

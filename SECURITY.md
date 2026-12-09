@@ -240,7 +240,7 @@ DEK (256 bits, OsRng) ───────────────────�
   l'éditeur) ; les charges OSC 52 (presse-papier) n'y entrent jamais.
 - **Imports** : aperçu et clés restent dans le backend ; lecture de clés bornée (64 Ko, en-tête PRIVATE KEY) ;
   entrées hostiles bornées (4 Mio, 16 Ko/ligne, profondeur Include 8) ; jamais de modification de l'existant ;
-  mots de passe Remmina/MobaXterm **non déchiffrés** (ressaisie) — pas de déchiffrement de secrets tiers.
+  mots de passe Remmina **non déchiffrés** (ressaisie) — pas de déchiffrement de secrets tiers.
 
 ### 7.4 Intégrité du coffre (durcissement)
 

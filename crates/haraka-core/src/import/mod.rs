@@ -1,4 +1,4 @@
-//! Imports depuis d'autres outils (M7) : `~/.ssh/config`, Remmina, MobaXterm.
+//! Imports depuis d'autres outils (M7) : `~/.ssh/config`, Remmina.
 //!
 //! Règle : **un import ne plante jamais**. Les parseurs sont purs (texte → plan)
 //! et tolérants ; l'applicateur crée dossier « Import <source> », credentials,
@@ -19,7 +19,6 @@ use crate::model::{
 };
 use crate::vault::{SecretField, Vault};
 
-pub mod mobaxterm;
 pub mod remmina;
 pub mod ssh_config;
 
@@ -37,7 +36,6 @@ pub const MAX_CONNECTIONS: usize = 5000;
 pub enum ImportSource {
     SshConfig,
     Remmina,
-    Mobaxterm,
 }
 
 impl ImportSource {
@@ -45,7 +43,6 @@ impl ImportSource {
         match self {
             Self::SshConfig => "ssh_config",
             Self::Remmina => "remmina",
-            Self::Mobaxterm => "mobaxterm",
         }
     }
 
@@ -53,7 +50,6 @@ impl ImportSource {
         match s {
             "ssh_config" => Ok(Self::SshConfig),
             "remmina" => Ok(Self::Remmina),
-            "mobaxterm" => Ok(Self::Mobaxterm),
             other => Err(Error::InvalidParams(format!(
                 "source d'import inconnue : {other}"
             ))),
@@ -65,7 +61,6 @@ impl ImportSource {
         match self {
             Self::SshConfig => "Import ssh_config",
             Self::Remmina => "Import Remmina",
-            Self::Mobaxterm => "Import MobaXterm",
         }
     }
 }

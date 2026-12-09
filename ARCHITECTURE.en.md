@@ -8,9 +8,9 @@
 A Linux remote connection manager (SSH + SFTP only in v1) combining:
 
 - **Connection tree**: folder tree, property inheritance, decoupled credentials;
-- **MobaXterm**: tabbed terminal, session-linked SFTP panel, multi-exec, tunnels;
-- **Remmina**: configuration imports — **without its major flaw**: here secrets are
-  encrypted in a portable vault, independent of the machine's keyring.
+- **Terminal and SFTP**: tabbed terminal, session-linked SFTP panel, multi-exec, tunnels;
+- **Imports**: ssh_config and Remmina configurations; secrets are encrypted in a portable
+  vault, independent of the machine's keyring.
 
 **Acceptance criterion #1**: export on profile A → import on a virgin profile B (different
 data directory, different master password) → every connection opens with its credentials.
@@ -129,7 +129,7 @@ HarakaTS/
 │   │   ├── src/model/          # Folder, Connection, Credential, Macro, Settings, inheritance
 │   │   ├── src/store/          # atomic read/write, backups, schema migrations
 │   │   ├── src/export/         # export/import bundle, UUID merge, conflict strategies
-│   │   ├── src/importers/      # ssh_config, remmina, mobaxterm
+│   │   ├── src/importers/      # ssh_config, remmina
 │   │   ├── src/knownhosts/     # internal known_hosts + system import (hashed entries)
 │   │   └── src/audit/          # local audit log without secrets
 │   └── haraka-ssh/             # SSH session backend (depends on haraka-core)
@@ -547,7 +547,7 @@ TypeScript mirror `paste.ts` and the xterm path were removed; VTE paste goes thr
 
 ## 12. Imports
 
-> **M7 status: implemented** — `crates/haraka-core/src/import/{mod,ssh_config,remmina,mobaxterm}.rs`
+> **M7 status: implemented** — `crates/haraka-core/src/import/{mod,ssh_config,remmina}.rs`
 > (pure parsers + planner + applicator over the `Store`), `src-tauri/src/import_external.rs`
 > (file dialog, key reading, **preview kept backend-side**: 8 previews max, only structured
 > counters/names/warnings `{code, params}` go to the UI), applicator: "Import <source>" group,
@@ -558,7 +558,6 @@ TypeScript mirror `paste.ts` and the xterm path were removed; VTE paste goes thr
 |---|---|---|
 | `~/.ssh/config` | tested homegrown parser (Host patterns + negation, `Include` glob, User, HostName, Port, IdentityFile, IdentitiesOnly, ProxyJump → hop chain; `Match` and `ProxyCommand` deferred, documented). Wildcard hosts (`*`, `?`) become **folder defaults**, not connections. | IdentityFile → key read and **imported into the vault** (encrypted); unknown passphrase → `needs_reentry` |
 | `.remmina` | homegrown INI parser (`protocol=SSH`, server, username, ssh_tunnel_* → tunnels); unknown fields ignored without error | `password=` encrypted by Remmina with its local key → **`needs_reentry` by default**. Experimental M7 option: best-effort decryption if the user provides their `remmina.pref` (their own machine, their choice) |
-| `.mxtsessions` (MobaXterm) | homegrown INI-like parser (Bookmarks sections, SubRep → folders, Login/Host/Port) | encrypted passwords (proprietary MobaXterm scheme) → **`needs_reentry`**; decryption not guaranteed, deferred |
 
 Common rule: **an import never crashes** on an unknown/corrupted field; it produces a
 report `{ imported, ignored, secrets to re-enter }` and an audit entry. Imported
@@ -584,7 +583,7 @@ action, logged).
 | Transfers | `transfer_enqueue(specs, progress_channel)`, `transfer_pause/resume/cancel`, `transfer_list` |
 | Editing | `edit_open(connection_id, remote_path)` → content + temp path, `edit_conflict_resolve(choice)`, `edit_close` |
 | Tunnels | `tunnel_upsert/delete/start/stop`, `tunnel_list` (live state) |
-| Export/Import | `export_bundle(scope, passphrase, options)` (native file dialog via rfd, backend), `import_bundle_preview(path, passphrase)`, `import_bundle_apply(preview_id, strategy)`, `import_ssh_config`, `import_remmina`, `import_mobaxterm` |
+| Export/Import | `export_bundle(scope, passphrase, options)` (native file dialog via rfd, backend), `import_bundle_preview(path, passphrase)`, `import_bundle_apply(preview_id, strategy)`, `import_ssh_config`, `import_remmina` |
 | Host keys | `known_hosts_list`, `known_hosts_import_system`, `hostkey_prompt_respond(prompt_id, decision)` |
 | Misc | `settings_get/set` (non-secret subset), `macro_upsert/delete/run`, `audit_log_list`, `palette_search` |
 
@@ -688,7 +687,7 @@ no inline script, no remote URL loaded.
 - SSH agent forwarding (security risk, documented decision).
 - File drag-out to the OS (Tauri v2 webview limitation); SOCKS5 UDP ASSOCIATE / BIND;
   standard SFTP remote hash (`check-file` extension only).
-- Decryption of MobaXterm / Remmina passwords on import: `needs_reentry` by default
+- Decryption of Remmina passwords on import: `needs_reentry` by default
   (experimental best-effort Remmina in M7).
 - Secret interpolation in macros; asciinema-style session recording.
 - SSH host/user certificates (`PublicKeyOrCertificate` is ready on the russh side):

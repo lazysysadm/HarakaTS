@@ -1,4 +1,4 @@
-//! Imports depuis d'autres outils (M7) : `~/.ssh/config`, Remmina, MobaXterm.
+//! Imports depuis d'autres outils (M7) : `~/.ssh/config`, Remmina.
 //!
 //! Le fichier est choisi par dialogue natif (rfd), lu et analysé ici ; les clés
 //! privées référencées sont lues puis gardées **côté backend** (plan stocké sous
@@ -141,11 +141,6 @@ async fn pick(source: ImportSource, directory: bool) -> CmdResult<Vec<PathBuf>> 
                     d.add_filter("Remmina", &["remmina"]).pick_files()
                 }
             }
-            ImportSource::Mobaxterm => d
-                .set_title("Importer des sessions MobaXterm")
-                .add_filter("MobaXterm", &["mxtsessions"])
-                .pick_file()
-                .map(|p| vec![p]),
         }
     })
     .await
@@ -210,12 +205,6 @@ fn build_plan(source: ImportSource, paths: &[PathBuf]) -> CmdResult<ImportPlan> 
                 }
             }
             import::remmina::parse(&inputs, &h)
-        }
-        ImportSource::Mobaxterm => {
-            let path = paths.first().ok_or("aucun fichier sélectionné")?;
-            let (text, w) = read_file(path)?;
-            extra = w;
-            import::mobaxterm::parse(&text)
         }
     };
     for w in extra {

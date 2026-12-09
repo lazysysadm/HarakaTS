@@ -2,12 +2,17 @@
   import { onMount } from "svelte";
   import { api, message, type BackupDto } from "../api";
   import { appState } from "../state.svelte";
-  import { t, formatDateTime } from "../i18n.svelte";
+  import { i18n, t, formatDateTime } from "../i18n.svelte";
+  import { persistVaultLocale } from "./vaultLocale";
+  import LanguagePicker from "./LanguagePicker.svelte";
 
   let master = $state("");
   let backups = $state<BackupDto[]>([]);
   let showBackups = $state(false);
   let corrupt = $state(false);
+  // Langue affichée à l'arrivée sur l'écran : seuls les changements explicites
+  // via le sélecteur sont enregistrés dans le coffre.
+  const startLocale = i18n.locale;
 
   onMount(() => {
     void (async () => {
@@ -25,9 +30,16 @@
   async function unlock(useKeyring: boolean) {
     appState.busy = true;
     appState.error = null;
+    const chosen = i18n.locale;
     try {
-      appState.status = await api.unlock(useKeyring ? null : master, useKeyring);
+      const status = await api.unlock(useKeyring ? null : master, useKeyring);
       master = "";
+      // Avant de publier le statut : sinon le tableau de bord relit la langue du
+      // coffre en parallèle et peut écraser le choix (voir CreateVault).
+      if (chosen !== startLocale) {
+        await persistVaultLocale(() => api.settingsGet(), (s) => api.settingsSet(s), chosen);
+      }
+      appState.status = status;
     } catch (e) {
       appState.error = message(e);
     } finally {
@@ -60,6 +72,7 @@
 </script>
 
 <section class="card">
+  <LanguagePicker />
   <h1>{t("unlock.title")}</h1>
   <p class="muted">{t("unlock.data")} <code>{appState.status?.data_dir}</code></p>
   <form

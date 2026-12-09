@@ -211,7 +211,7 @@ le serveur reçoit **la dernière taille en dernier** et que l'écriture reste r
 3. **Connexion rapide** : accepter les formats `ssh://user@host:port`, `user@host -p 2222`,
    collés depuis le presse-papier ; proposer « enregistrer ».
 4. **Import** depuis `~/.ssh/config` (Host, HostName, User, Port, ProxyJump, IdentityFile),
-   Remmina, MobaXterm, PuTTY. C'est le principal frein à l'adoption.
+   Remmina, PuTTY. C'est le principal frein à l'adoption.
 5. **Tableau de bord** : « connexions récentes », « favoris », état en ligne (ping TCP en
    arrière-plan, pas bloquant), dernière connexion, tags filtrables.
 6. **Restauration de session** au redémarrage : proposer de rouvrir les sessions de la veille.

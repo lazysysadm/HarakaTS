@@ -171,8 +171,8 @@ aucun résidu temp après fermeture.
 ## M7 — Tunnels, multi-exec, imports, packaging (finalisation v1)  ✅ livré (2026-11-21)
 
 > Écarts : `remmina.pref` (déchiffrement des mots de passe Remmina) non implémenté — `needs_reentry` ;
-> `Match` / `ProxyCommand` d'ssh_config signalés non pris en charge ; clés embarquées MobaXterm non
-> importées ; tunnels : pas de supervision d'un tunnel en erreur, bind non loopback averti mais non bloqué ;
+> `Match` / `ProxyCommand` d'ssh_config signalés non pris en charge ;
+> tunnels : pas de supervision d'un tunnel en erreur, bind non loopback averti mais non bloqué ;
 > pas de poste vierge physique dans la CI (recette manuelle §5.13 MODE_D_EMPLOI).
 
 **Périmètre** : tout le reste du prompt + livraison.
@@ -185,7 +185,7 @@ aucun résidu temp après fermeture.
 - Journalisation de session opt-in (0600, avertissement écho).
 - Imports : `~/.ssh/config` (Include, ProxyJump, IdentityFile → clés dans le coffre,
   hôtes joker → défauts de dossier), `.remmina` (INI, `needs_reentry`, best-effort
-  expérimental avec remmina.pref fourni), `.mxtsessions` (INI-like, `needs_reentry`) ;
+  expérimental avec remmina.pref fourni) ;
   rapports d'import, jamais de plantage.
 - Packaging : **.deb + .rpm** (tauri bundler ; AppImage retirée, décision utilisateur
   du 2026-11-20), dépendances RPM vérifiées par `rpm -qp --requires`, cibles
@@ -197,7 +197,7 @@ aucun résidu temp après fermeture.
   figé v1, README à jour.
 - **Tests** : tunnels L/R/D à travers le conteneur openssh (connexion réelle via
   tunnel, SOCKS5 curl), multi-exec (2 sessions, mêmes octets), imports sur fixtures
-  réelles anonymisées (ssh config complexe, .remmina, .mxtsessions), paquets installés
+  réelles anonymisées (ssh config complexe, .remmina), paquets installés
   et lancés sur poste propre (checklist MODE_D_EMPLOI).
 
 **Acceptation v1** : sur un poste Linux vierge (KDE ou sans keyring), installer le

@@ -1,4 +1,4 @@
-//! Coloration de la sortie terminal (à la MobaXterm) : insère des séquences SGR
+//! Coloration de la sortie terminal : insère des séquences SGR
 //! autour de mots-clés (erreurs, avertissements, succès, IP, URL) dans le
 //! flux affiché. Le journal de session reste brut (appelé APRÈS la journalisation).
 //!

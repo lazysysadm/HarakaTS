@@ -250,7 +250,7 @@ __haraka_osc7() { printf '\033]7;file://%s%s\007' "${HOSTNAME:-localhost}" "$(pr
 if [ -n "$ZSH_VERSION" ]; then precmd_functions+=(__haraka_osc7); else PROMPT_COMMAND="__haraka_osc7${PROMPT_COMMAND:+;$PROMPT_COMMAND}"; fi"#;
 
 /// Ligne tapée dans le shell interactif pour activer le suivi du répertoire
-/// (OSC 7), façon MobaXterm : bash (PROMPT_COMMAND) et zsh (precmd). Espace de
+/// (OSC 7) : bash (PROMPT_COMMAND) et zsh (precmd). Espace de
 /// tête : exclue de l'historique si HISTCONTROL=ignorespace. Idempotente
 /// (garde `__HARAKA_OSC7`). Aucun fichier distant n'est modifié : effet limité
 /// à la session shell en cours.

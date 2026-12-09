@@ -14,11 +14,10 @@
 
 **Créé par LazySysAdmin.**
 
-Gestionnaire de connexions distantes desktop pour Linux (SSH + SFTP en v1), au niveau de
-Remmina / MobaXterm, avec une exigence centrale : **des secrets chiffrés et
-portables**. Un export réimporté sur un autre poste retrouve tous les mots de passe et
-toutes les clés, sans aucune ressaisie — contrairement à Remmina dont les secrets sont
-liés au keyring local.
+Gestionnaire de connexions distantes desktop pour Linux (SSH + SFTP en v1), construit
+autour d'une exigence centrale : **des secrets chiffrés et portables**. Un export
+réimporté sur un autre poste retrouve tous les mots de passe et toutes les clés, sans
+aucune ressaisie.
 
 ## État du projet
 
@@ -26,7 +25,7 @@ liés au keyring local.
 connexions héritable ; terminal natif GTK+VTE ; SFTP (navigateur deux panneaux, transferts
 reprenables) ; édition à distance (CodeMirror 6 / éditeur externe, détection de conflit) ; tunnels
 L/R/D ; barre de sessions, terminaux en onglets façon mRemoteNG (option) avec panneau SFTP à la demande,
-pastilles d'état des serveurs, verrouillage sans déconnexion ; multi-exec (panneau flottant), macros, journalisation de session, coloration de la sortie ; imports `~/.ssh/config`, Remmina et MobaXterm ;
+pastilles d'état des serveurs, verrouillage sans déconnexion ; multi-exec (panneau flottant), macros, journalisation de session, coloration de la sortie ; imports `~/.ssh/config` et Remmina ;
 interface en 6 langues (fr, en, it, de, es, pt) ; paquets `.deb` et `.rpm`.
 Le code se construit et se teste dans le conteneur Podman de dev
 (voir [MODE_D_EMPLOI.md](MODE_D_EMPLOI.md) §4 ; tutoriel pas à pas : [build_now.md](build_now.md)) ;

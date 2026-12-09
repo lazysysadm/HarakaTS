@@ -80,9 +80,6 @@
     <button type="button" disabled={busy} onclick={() => void pick("remmina", true)}>
       {t("import.src.remminaDir")}
     </button>
-    <button type="button" disabled={busy} onclick={() => void pick("mobaxterm")}>
-      {t("import.src.mobaxterm")}
-    </button>
   </div>
 
   {#if preview}
