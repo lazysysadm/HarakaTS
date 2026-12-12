@@ -3,6 +3,7 @@
   import { api } from "./lib/api";
   import { t } from "./lib/i18n.svelte";
   import { appState, uiPrefs } from "./lib/state.svelte";
+  import { notify } from "./lib/toast.svelte";
   import CreateVault from "./lib/components/CreateVault.svelte";
   import Unlock from "./lib/components/Unlock.svelte";
   import Dashboard from "./lib/components/Dashboard.svelte";
@@ -15,11 +16,16 @@
   onMount(() => {
     void refresh();
     const unlisten = api.onState(() => void refresh());
+    // Sauvegarde automatique : message discret en cas d'échec (détail dans l'audit).
+    const unlistenBackup = api.onAutoBackup((p) => {
+      if (p && p.ok === false) notify(t("toast.autoBackupFailed"));
+    });
     const ping = setInterval(() => {
       if (appState.status?.state === "unlocked") void api.activity();
     }, 30_000);
     return () => {
       void unlisten.then((un) => un());
+      void unlistenBackup.then((un) => un());
       clearInterval(ping);
     };
   });

@@ -43,7 +43,12 @@ pub async fn edit_open(
 ) -> CmdResult<EditOpenDto> {
     let (info, bytes) = state.edits.open(&session, &path).await.map_err(err)?;
     // Audit : jamais le chemin ni le contenu.
-    let _ = haraka_core::audit::append(&state.data_dir, "edit_open", Some(&session), None);
+    if let Err(e) = haraka_core::audit::append(&state.data_dir, "edit_open", Some(&session), None) {
+        tracing::warn!(
+            action = "edit_open",
+            "écriture du journal d'audit échouée : {e}"
+        );
+    }
     Ok(dto(info, bytes))
 }
 
@@ -80,7 +85,9 @@ fn audit_outcome(state: &AppState, outcome: &SaveOutcome, overwrite: bool) {
         SaveOutcome::Saved { .. } => ("edit_save", "ok"),
         SaveOutcome::Conflict { .. } => ("edit_conflict", "detected"),
     };
-    let _ = haraka_core::audit::append(&state.data_dir, action, None, Some(detail));
+    if let Err(e) = haraka_core::audit::append(&state.data_dir, action, None, Some(detail)) {
+        tracing::warn!(action = "edit", "écriture du journal d'audit échouée : {e}");
+    }
 }
 
 #[tauri::command]
@@ -123,7 +130,12 @@ pub async fn edit_open_external(state: State<'_, AppState>, id: String) -> CmdRe
     let argv = haraka_ssh::build_editor_argv(configured.as_deref(), &file.to_string_lossy())
         .map_err(err)?;
     state.edits.open_external(&id, argv).await.map_err(err)?;
-    let _ = haraka_core::audit::append(&state.data_dir, "edit_external", None, None);
+    if let Err(e) = haraka_core::audit::append(&state.data_dir, "edit_external", None, None) {
+        tracing::warn!(
+            action = "edit_external",
+            "écriture du journal d'audit échouée : {e}"
+        );
+    }
     Ok(())
 }
 
@@ -148,7 +160,9 @@ pub fn new_edits(
 pub fn spawn_edit_forwarder(mut rx: mpsc::UnboundedReceiver<EditEvent>, app: AppHandle) {
     tauri::async_runtime::spawn(async move {
         while let Some(ev) = rx.recv().await {
-            let _ = app.emit("edit://event", &ev);
+            if let Err(e) = app.emit("edit://event", &ev) {
+                tracing::warn!(event = "edit://event", "émission d'événement échouée : {e}");
+            }
         }
     });
 }

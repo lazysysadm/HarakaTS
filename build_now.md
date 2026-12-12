@@ -51,6 +51,7 @@ pnpm --dir ui build
 cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings
 cargo deny check licenses
+cargo audit
 cargo test --workspace
 pnpm --dir ui lint
 pnpm --dir ui check
@@ -68,6 +69,8 @@ Pourquoi ces options :
   embarqué dans le binaire (À propos → Licences tierces) et bundlé dans les paquets.
 - `cargo deny check licenses` : garde-fou — toute licence hors allowlist permissive
   (GPL/AGPL/inconnue) fait échouer le build (`deny.toml`).
+- `cargo audit` : avis de sécurité RustSec sur les dépendances (le CI GitHub l'exécute aussi :
+  le lancer ici avant de publier pour voir un nouvel avis à l'avance).
 - `sshd/setup.sh` + `HARAKA_SSHD_TEST=1` : serveur OpenSSH jetable dans le conteneur
   pour les tests d'interopérabilité réels (clés/config dans `crates/haraka-ssh/tests/sshd/run/`).
 - `set -e` : s'arrête à la première erreur (pas de paquet produit si un test échoue).

@@ -7,13 +7,14 @@ use haraka_ssh::MultiExecState;
 use tauri::{AppHandle, Emitter, Manager, State};
 
 use crate::state::AppState;
+use crate::sync::lock;
 
 type CmdResult<T> = Result<T, String>;
 
 const EVENT: &str = "multiexec://state";
 
 fn snapshot(state: &AppState) -> MultiExecState {
-    state.m7.multi_exec.lock().unwrap().snapshot()
+    lock(&state.m7.multi_exec).snapshot()
 }
 
 /// Émet l'état et met à jour l'indicateur des fenêtres concernées (anciens et
@@ -21,7 +22,12 @@ fn snapshot(state: &AppState) -> MultiExecState {
 fn publish(app: &AppHandle, old_members: Vec<String>) {
     let state = app.state::<AppState>();
     let snap = snapshot(&state);
-    let _ = app.emit(EVENT, &snap);
+    if let Err(e) = app.emit(EVENT, &snap) {
+        tracing::warn!(
+            event = "multiexec://state",
+            "émission d'événement échouée : {e}"
+        );
+    }
     #[cfg(target_os = "linux")]
     {
         let mut all = old_members;
@@ -48,7 +54,7 @@ pub fn forget_session(app: &AppHandle, sid: &str) {
         done.remove(sid);
     }
     let (old, changed) = {
-        let mut m = state.m7.multi_exec.lock().unwrap();
+        let mut m = lock(&state.m7.multi_exec);
         let old = m.members();
         (old, m.remove(sid))
     };
@@ -61,7 +67,7 @@ pub fn forget_session(app: &AppHandle, sid: &str) {
 pub fn reset(app: &AppHandle) {
     let state = app.state::<AppState>();
     let old = {
-        let mut m = state.m7.multi_exec.lock().unwrap();
+        let mut m = lock(&state.m7.multi_exec);
         let old = m.members();
         let _ = m.set(false, &[]);
         old
@@ -89,13 +95,13 @@ pub async fn multi_exec_set(
         }
     }
     let old = {
-        let mut m = state.m7.multi_exec.lock().unwrap();
+        let mut m = lock(&state.m7.multi_exec);
         let old = m.members();
         m.set(enabled, &sessions).map_err(|e| e.to_string())?;
         old
     };
     let n = sessions.len().to_string();
-    let _ = haraka_core::audit::append(
+    if let Err(e) = haraka_core::audit::append(
         &state.data_dir,
         if enabled {
             "multiexec_enable"
@@ -104,7 +110,12 @@ pub async fn multi_exec_set(
         },
         None,
         enabled.then(|| format!("sessions={n}")).as_deref(),
-    );
+    ) {
+        tracing::warn!(
+            action = "multiexec",
+            "écriture du journal d'audit échouée : {e}"
+        );
+    }
     publish(&app, old);
     Ok(snapshot(&state))
 }
@@ -114,7 +125,7 @@ pub async fn multi_exec_set(
 #[tauri::command]
 pub async fn multi_exec_send(state: State<'_, AppState>, text: String) -> CmdResult<usize> {
     let members = {
-        let m = state.m7.multi_exec.lock().unwrap();
+        let m = lock(&state.m7.multi_exec);
         if !m.is_enabled() {
             return Err("multi-exec inactif".into());
         }
@@ -132,11 +143,16 @@ pub async fn multi_exec_send(state: State<'_, AppState>, text: String) -> CmdRes
             .ok_or("session introuvable")?
     };
     input(keys);
-    let _ = haraka_core::audit::append(
+    if let Err(e) = haraka_core::audit::append(
         &state.data_dir,
         "multiexec_send",
         None,
         Some(&format!("sessions={}, bytes={}", members.len(), text.len())),
-    );
+    ) {
+        tracing::warn!(
+            action = "multiexec_send",
+            "écriture du journal d'audit échouée : {e}"
+        );
+    }
     Ok(members.len())
 }

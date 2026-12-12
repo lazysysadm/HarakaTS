@@ -13,6 +13,8 @@ ENV PATH="/root/.cargo/bin:${PATH}"
 # cargo-about ≥ 0.9 : le binaire requiert la feature `cli`.
 RUN cargo install cargo-deny --locked \
     && cargo install cargo-about --locked --features cli
+# Avis de sécurité RustSec en local (le CI GitHub exécute `cargo audit` : on le voit avant de publier).
+RUN cargo install cargo-audit --locked
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y nodejs && corepack enable
 WORKDIR /work

@@ -13,6 +13,7 @@ use gtk::glib;
 use gtk::prelude::*;
 
 use super::ffi::{Term, label_from_addr, window_from_addr};
+use crate::sync::lock;
 
 /// Poignée clonable (Send + Sync) : adresses des widgets + drapeau de vie.
 #[derive(Clone)]
@@ -53,21 +54,21 @@ fn registry() -> &'static Mutex<HashMap<String, VteWindow>> {
 }
 
 pub fn register(id: String, win: VteWindow) {
-    registry().lock().unwrap().insert(id, win);
+    lock(registry()).insert(id, win);
 }
 
 pub fn unregister(id: &str) {
-    registry().lock().unwrap().remove(id);
+    lock(registry()).remove(id);
 }
 
 pub fn get(id: &str) -> Option<VteWindow> {
-    registry().lock().unwrap().get(id).cloned()
+    lock(registry()).get(id).cloned()
 }
 
 /// Masque ou ré-affiche tous les terminaux sans fermer les sessions : fenêtres indépendantes
 /// (`hide`/`show`) et notebook du mode onglets. Utilisé au verrouillage / déverrouillage du coffre.
 pub fn set_all_visible(visible: bool) {
-    let wins: Vec<VteWindow> = registry().lock().unwrap().values().cloned().collect();
+    let wins: Vec<VteWindow> = lock(registry()).values().cloned().collect();
     glib::MainContext::default().invoke(move || {
         for win in wins {
             if !win.alive.load(Ordering::SeqCst) || win.page_ptr != 0 {
@@ -86,7 +87,7 @@ pub fn set_all_visible(visible: bool) {
 
 /// Ferme toutes les fenêtres natives (verrouillage du coffre).
 pub fn close_all() {
-    let wins: Vec<VteWindow> = registry().lock().unwrap().drain().map(|(_, w)| w).collect();
+    let wins: Vec<VteWindow> = lock(registry()).drain().map(|(_, w)| w).collect();
     for win in wins {
         close_window(&win);
     }
@@ -241,13 +242,13 @@ pub fn schedule_feed(
     let buf = buf.clone();
     let in_flight = in_flight.clone();
     glib::MainContext::default().invoke(move || {
-        let text = std::mem::take(&mut *buf.lock().unwrap());
+        let text = std::mem::take(&mut *lock(&buf));
         if alive.load(Ordering::SeqCst) && !text.is_empty() {
             unsafe { Term::from_addr(ptr) }.feed(&text);
         }
         in_flight.store(false, Ordering::SeqCst);
         // Du texte a pu arriver pendant le feed → re-planifier (un seul vol).
-        if !buf.lock().unwrap().is_empty() {
+        if !lock(&buf).is_empty() {
             schedule_feed(ptr, &alive, &buf, &in_flight);
         }
     });

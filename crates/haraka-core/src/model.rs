@@ -83,6 +83,15 @@ pub struct Settings {
     /// Suppression automatique des journaux plus vieux que N jours (0 = jamais).
     pub session_log_retention_days: u32,
     pub reconnect: ReconnectSettings,
+    /// Copie automatique du coffre (déjà chiffré) vers un dossier externe,
+    /// après un enregistrement réussi. Désactivée par défaut.
+    pub auto_backup_enabled: bool,
+    /// Dossier de destination des copies automatiques (choisi par l'utilisateur).
+    pub auto_backup_dir: Option<String>,
+    /// Nombre de copies `harakats-vault-*.hrk` conservées (borné 1..=100 à l'usage).
+    pub auto_backup_keep: u32,
+    /// Intervalle minimal entre deux copies automatiques, en minutes (borné 1..=1440 à l'usage).
+    pub auto_backup_interval_min: u32,
 }
 
 impl Default for Settings {
@@ -112,6 +121,10 @@ impl Default for Settings {
             session_log_encrypt: true,
             session_log_retention_days: 30,
             reconnect: ReconnectSettings::default(),
+            auto_backup_enabled: false,
+            auto_backup_dir: None,
+            auto_backup_keep: 10,
+            auto_backup_interval_min: 10,
         }
     }
 }

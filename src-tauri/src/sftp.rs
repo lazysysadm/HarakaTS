@@ -101,12 +101,17 @@ pub async fn sftp_remove(
 ) -> CmdResult<()> {
     let s = sftp_of(&state, &session).await?;
     let r = sftp::remove(&s, &path, recursive).await;
-    let _ = haraka_core::audit::append(
+    if let Err(e) = haraka_core::audit::append(
         &state.data_dir,
         "sftp_remove",
         Some(&session),
         Some(&format!("recursive={recursive}")),
-    );
+    ) {
+        tracing::warn!(
+            action = "sftp_remove",
+            "écriture du journal d'audit échouée : {e}"
+        );
+    }
     finish(&state, &session, r).await
 }
 
@@ -261,7 +266,14 @@ pub const FOLLOW_HOOK: &str = r#" [ -z "$__HARAKA_OSC7" ] && { __HARAKA_OSC7=1; 
 #[tauri::command]
 pub async fn sftp_enable_follow(state: State<'_, AppState>, session: String) -> CmdResult<()> {
     inject_follow_hook(&state, &session).await?;
-    let _ = haraka_core::audit::append(&state.data_dir, "sftp_follow_enable", Some(&session), None);
+    if let Err(e) =
+        haraka_core::audit::append(&state.data_dir, "sftp_follow_enable", Some(&session), None)
+    {
+        tracing::warn!(
+            action = "sftp_follow_enable",
+            "écriture du journal d'audit échouée : {e}"
+        );
+    }
     Ok(())
 }
 
@@ -324,12 +336,17 @@ pub async fn transfer_enqueue(
     }
     let mut ids = Vec::new();
     for spec in specs {
-        let _ = haraka_core::audit::append(
+        if let Err(e) = haraka_core::audit::append(
             &state.data_dir,
             "sftp_transfer",
             Some(&spec.session),
             Some(&format!("{:?}", spec.direction)),
-        );
+        ) {
+            tracing::warn!(
+                action = "sftp_transfer",
+                "écriture du journal d'audit échouée : {e}"
+            );
+        }
         ids.push(state.transfers.enqueue(spec));
     }
     Ok(ids)
@@ -368,7 +385,12 @@ pub async fn transfer_clear(state: State<'_, AppState>) -> CmdResult<()> {
 pub fn spawn_transfer_forwarder(mut rx: mpsc::UnboundedReceiver<TransferEvent>, app: AppHandle) {
     tauri::async_runtime::spawn(async move {
         while let Some(TransferEvent::Update(info)) = rx.recv().await {
-            let _ = app.emit("transfer://event", &info);
+            if let Err(e) = app.emit("transfer://event", &info) {
+                tracing::warn!(
+                    event = "transfer://event",
+                    "émission d'événement échouée : {e}"
+                );
+            }
         }
     });
 }

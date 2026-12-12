@@ -18,6 +18,7 @@ use gtk::prelude::*;
 use tokio::sync::oneshot;
 
 use super::ffi::Term;
+use crate::sync::lock;
 
 const DEBOUNCE: Duration = Duration::from_millis(100);
 /// Garde-fou : au-delà, la grille lue est aberrante (allocation transitoire).
@@ -74,7 +75,7 @@ fn schedule_resize(
     cols: u32,
     rows: u32,
 ) {
-    *pending.lock().unwrap() = (cols, rows);
+    *lock(pending) = (cols, rows);
     let my_gen = generation.fetch_add(1, Ordering::SeqCst) + 1;
     let generation = generation.clone();
     let pending = pending.clone();
@@ -84,7 +85,7 @@ fn schedule_resize(
         if generation.load(Ordering::SeqCst) != my_gen {
             return;
         }
-        let (c, r) = *pending.lock().unwrap();
+        let (c, r) = *lock(&pending);
         tracing::debug!(cols = c, rows = r, "resize VTE → SSH");
         on_resize(c, r);
     });

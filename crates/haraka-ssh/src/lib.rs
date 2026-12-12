@@ -9,6 +9,7 @@ pub mod multiexec;
 pub mod osc7;
 pub mod session;
 pub mod sftp;
+mod sync;
 pub mod transfer;
 pub mod tunnel;
 

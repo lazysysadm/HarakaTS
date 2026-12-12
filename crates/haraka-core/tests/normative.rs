@@ -481,6 +481,26 @@ fn versioned_fixtures_stable() {
     assert_eq!(preview.header.content.scope, "all");
 }
 
+/// Sauvegarde automatique : un coffre antérieur aux nouveaux réglages (payload
+/// sans les champs `auto_backup_*`) se charge sans migration, avec les défauts.
+#[test]
+fn old_vault_loads_without_auto_backup_fields() {
+    let fixtures = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures");
+    let vault_path = fixtures.join("vault_v1.hrk");
+    if !vault_path.exists() {
+        eprintln!("fixtures absentes — lancer `cargo run -p xtask -- fixtures`");
+        return;
+    }
+    let tmp = tempdir().unwrap();
+    let a = dd(tmp.path(), "a");
+    fs::copy(&vault_path, a.vault_file()).unwrap();
+    let vault = Vault::unlock(a, &secret(FIXTURE_MASTER)).unwrap();
+    assert!(!vault.store.settings.auto_backup_enabled);
+    assert!(vault.store.settings.auto_backup_dir.is_none());
+    assert_eq!(vault.store.settings.auto_backup_keep, 10);
+    assert_eq!(vault.store.settings.auto_backup_interval_min, 10);
+}
+
 #[test]
 fn envelope_magic_and_version_constants() {
     assert_eq!(&VAULT_MAGIC, b"HRKTSVL1");

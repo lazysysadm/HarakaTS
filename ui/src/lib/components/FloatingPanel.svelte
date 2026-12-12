@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { t } from "../i18n.svelte";
 
   interface Props {
     title: string;
@@ -34,8 +35,8 @@
   <div class="float-head" role="presentation" onpointerdown={down} onpointermove={move} onpointerup={up}>
     <strong>{title}</strong>
     <span class="spacer"></span>
-    <button type="button" class="secondary" onclick={() => (collapsed = !collapsed)}>{collapsed ? "▢" : "–"}</button>
-    <button type="button" class="secondary" onclick={onclose}>✕</button>
+    <button type="button" class="secondary" aria-label={collapsed ? t("panel.expand") : t("panel.collapse")} onclick={() => (collapsed = !collapsed)}>{collapsed ? "▢" : "–"}</button>
+    <button type="button" class="secondary" aria-label={t("common.close")} onclick={onclose}>✕</button>
   </div>
   {#if !collapsed}
     <div class="float-body">{@render children?.()}</div>

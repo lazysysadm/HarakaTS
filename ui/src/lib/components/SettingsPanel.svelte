@@ -4,6 +4,7 @@
   import { appState, uiPrefs } from "../state.svelte";
   import { availableLocales, formatDateTime, setLocale, t, tn } from "../i18n.svelte";
   import { notify } from "../toast.svelte";
+  import { autoBackupPatch } from "./autoBackupSettings";
 
   interface Props {
     onerror: (msg: string) => void;
@@ -34,6 +35,10 @@
   let fontSize = $state(11);
   let scrollback = $state(10000);
   let externalEditor = $state("");
+  let autoBackup = $state(false);
+  let autoBackupDir = $state<string | null>(null);
+  let autoBackupKeep = $state(10);
+  let autoBackupInterval = $state(10);
   let kdfMaster = $state("");
   let busy = $state(false);
   let kdfDone = $state(false);
@@ -149,6 +154,10 @@
       fontSize = s.terminal_font_size;
       scrollback = s.terminal_scrollback;
       externalEditor = s.external_editor ?? "";
+      autoBackup = s.auto_backup_enabled;
+      autoBackupDir = s.auto_backup_dir;
+      autoBackupKeep = s.auto_backup_keep;
+      autoBackupInterval = s.auto_backup_interval_min;
       setLocale(s.locale);
       uiPrefs.theme = s.theme;
     } catch (e) {
@@ -179,6 +188,7 @@
         terminal_font_size: fontSize,
         terminal_scrollback: scrollback,
         external_editor: externalEditor.trim() === "" ? null : externalEditor.trim(),
+        ...autoBackupPatch(autoBackup, autoBackupDir, autoBackupKeep, autoBackupInterval),
       });
       setLocale(locale);
       uiPrefs.theme = theme;
@@ -188,6 +198,15 @@
       onerror(message(e));
     } finally {
       busy = false;
+    }
+  }
+
+  async function pickBackupDir() {
+    try {
+      const dir = await api.pickFolder();
+      if (dir !== null) autoBackupDir = dir;
+    } catch (e) {
+      onerror(message(e));
     }
   }
 
@@ -310,6 +329,30 @@
     />
     {t("settings.keyring")} {appState.status?.keyring_available ? t("settings.keyringAvailable") : t("settings.keyringUnavailable")} {@render tip(t("settings.tip.keyring"))}
   </label>
+  <h3>{t("settings.autoBackupTitle")}</h3>
+  <label class="inline" title={t("settings.tip.autoBackupEnabled")}>
+    <input type="checkbox" bind:checked={autoBackup} /> {t("settings.autoBackupEnabled")} {@render tip(t("settings.tip.autoBackupEnabled"))}
+  </label>
+  {#if autoBackup}
+    <div class="row">
+      <button type="button" class="secondary" disabled={busy} onclick={() => void pickBackupDir()}>
+        {t("settings.autoBackupChoose")}
+      </button>
+      {#if autoBackupDir}
+        <code class="muted">{autoBackupDir}</code>
+      {:else}
+        <span class="muted">{t("settings.autoBackupNoDir")}</span>
+      {/if}
+    </div>
+    <label class="row" title={t("settings.tip.autoBackupKeep")}>
+      {t("settings.autoBackupKeep")} {@render tip(t("settings.tip.autoBackupKeep"))}
+      <input type="number" min="1" max="100" bind:value={autoBackupKeep} />
+    </label>
+    <label class="row" title={t("settings.tip.autoBackupInterval")}>
+      {t("settings.autoBackupInterval")} {@render tip(t("settings.tip.autoBackupInterval"))}
+      <input type="number" min="1" max="1440" bind:value={autoBackupInterval} />
+    </label>
+  {/if}
   <button type="button" disabled={busy} onclick={() => void save()}>{t("common.save")}</button>
   {#if settings}
     <p class="muted">

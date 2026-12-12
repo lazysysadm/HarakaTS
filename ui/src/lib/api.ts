@@ -78,6 +78,10 @@ export interface Settings {
   session_log_encrypt: boolean;
   session_log_retention_days: number;
   reconnect: ReconnectSettings;
+  auto_backup_enabled: boolean;
+  auto_backup_dir: string | null;
+  auto_backup_keep: number;
+  auto_backup_interval_min: number;
 }
 
 export interface AuditEntry {
@@ -283,6 +287,9 @@ export const api = {
     invoke<Counts>("import_apply", { previewId, defaultStrategy, overrides }),
   audit: (limit: number) => invoke<AuditEntry[]>("audit_log_list", { limit }),
   onState: (cb: () => void): Promise<UnlistenFn> => listen("vault://state", () => cb()),
+  pickFolder: () => invoke<string | null>("pick_folder"),
+  onAutoBackup: (cb: (p: { ok: boolean; kind: string }) => void): Promise<UnlistenFn> =>
+    listen<{ ok: boolean; kind: string }>("vault://auto-backup", (e) => cb(e.payload)),
 
   // M2
   treeGet: () => invoke<TreeDto>("tree_get"),

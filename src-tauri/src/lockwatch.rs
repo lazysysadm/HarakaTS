@@ -47,19 +47,27 @@ async fn lock_now(app: &AppHandle, reason: &str) {
         return;
     }
     let disconnect = vault.store.settings.disconnect_on_lock;
+    let settings = vault.store.settings.clone();
     vault.lock();
     inner.previews.clear();
     drop(inner);
+    // Dernière copie externe des modifications pas encore copiées (hors verrou).
+    let _ = crate::auto_backup::flush(&state, &settings);
     if disconnect {
         crate::sessions::close_all_sessions(&state).await;
     } else {
         crate::sessions::lock_keep_sessions(&state).await;
     }
     tracing::info!(disconnect, "coffre verrouillé ({reason})");
-    let _ = app.emit(
+    if let Err(e) = app.emit(
         "vault://state",
         serde_json::json!({ "state": "locked", "reason": reason }),
-    );
+    ) {
+        tracing::warn!(
+            event = "vault://state",
+            "émission d'événement échouée : {e}"
+        );
+    }
 }
 
 #[cfg(target_os = "linux")]

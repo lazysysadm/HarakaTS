@@ -152,7 +152,8 @@ target/release/harakats
 
 ### 5.1 First start (M1 — available)
 
-1. Launch HarakaTS → vault creation screen.
+1. Launch HarakaTS → vault creation screen (a **language picker** sits at the top of the
+   screen, see §5.12).
 2. Choose a strong **master password** (long passphrase recommended).
    It encrypts everything; **forgotten = data lost** (no backdoor).
 3. Argon2id parameters are calibrated automatically (~0.5–1 s on your machine).
@@ -441,7 +442,9 @@ huge, cyclic or corrupted entries → warning report.
   default, **all sessions closed**. Settings → "Close all sessions when the vault is
   locked" (unchecked): SSH sessions and tunnels stay open, terminals are **hidden** while
   the vault is locked and come back on unlock. Trade-off: the connections stay alive and
-  the secrets already used remain in memory until they are closed.
+  the secrets already used remain in memory until they are closed. If the automatic backup
+  (§6.1) is enabled and some changes have not been copied yet, an external copy is made on
+  lock, without waiting for the interval.
 
 ### 5.10 Main window
 
@@ -489,8 +492,10 @@ obligation). Audit of 2026-11-21: no conflict with the project's MIT license.
 ### 5.12 Languages (i18n)
 
 **Shipped languages**: Français (reference), English, Italiano, Deutsch, Español,
-Português. Settings → **Language** (list generated automatically). Before vault unlock
-(password screen), the language is the one memorized at the last choice, otherwise the
+Português. Settings → **Language** (list generated automatically). The **startup screens**
+(vault creation and unlock) carry a **language picker**: it translates the screen live and
+the choice is saved into the vault settings (at creation; on unlock, only if you changed
+it there). Otherwise, before unlock: the language memorized from the last choice, then the
 system's if supported, otherwise French; after unlock, it is the vault setting.
 
 **All text is externalized**: one JSON file per language in `ui/src/locales/<code>.json`
@@ -600,6 +605,22 @@ KDE or without a keyring. Check every line; any unchecked box = an anomaly to re
 data in `./data/` (USB stick, synchronized repository). Since the vault is encrypted, cloud
 synchronization is safe **if the passphrase is strong**.
 
+### 6.1 Automatic backup (external copy)
+
+Settings → "Automatic backup": optional copy of the vault (**already encrypted**, no
+added secret) to a folder of your choice (external drive, NAS, synchronized folder)
+after a successful save — at most one copy every N minutes (10 by default, adjustable from 1 to 1440). Changes made during that delay are not lost: they are copied at the next save, **when the vault is locked** (manual, inactivity, suspend) and **when the application is closed**, without waiting for the delay. If the last copy already contains everything, no extra copy is made. Files named
+`harakats-vault-YYYYMMDD-HHMMSS.hrk`, mode 0600, never overwritten; only the N most
+recent copies are kept (1 to 100, 10 by default) and **no other file in the folder is
+touched**. Disabling deletes nothing; a failure (missing folder, full disk,
+permissions) never interrupts the application — `auto_backup_failed` audit event +
+discreet message, `auto_backup` on success.
+
+**Restore**: with the vault closed, copy the backup file of your choice into the data
+folder **in place of** `vault.hrk`, then unlock with your master passphrase.
+
+**Good to know**: the copy is protected exactly like the vault (Argon2id + master passphrase); a backup stays decryptable with the passphrase that was in force **when it was made** (after a master passphrase change, older copies need the old one). Closing never waits more than 3 seconds for the final copy (unreachable network folder). On a FAT/exFAT disk or a network share the copy works too (rename instead of hard link).
+
 ## 7. Troubleshooting
 
 | Symptom | Cause / solution |
@@ -676,3 +697,4 @@ synchronization is safe **if the passphrase is strong**.
 | 2026-11-22 | 1.0.9 | **Known hosts: "Clear all" button** (settings): empties the application's INTERNAL known_hosts (never `~/.ssh/known_hosts`), saves a `known_hosts.BAK` backup, confirmation, `known_hosts_clear` audit, toast; fix of the "forgotten entry(ies)" counter |
 | 2026-12-09 | 1.0.10 | **Terminal: dark blue replaced with violet** (ANSI palette 4 and 12, `ls` directories) for readability on the dark background; **dependencies**: `curve25519-dalek` 5.0.0 → 5.1.0 and `serde_json` 1.0.154 → 1.0.157 (RustSec advisories, `Cargo.lock` only); **import of a proprietary third-party (Windows) tool removed** (parser, button, texts in the 6 languages, tests and fixture): the supported imports are `~/.ssh/config` and Remmina |
 | 2026-12-09 | 1.0.11 | **Language picker at startup**: small selector (fr, en, it, de, es, pt) on the vault creation and unlock screens, the screen is translated immediately; the choice is saved in the vault settings (so it is reused by the native GTK/VTE windows and kept after unlocking); saved **before** the "unlocked" status is published so that the dashboard does not re-read the old language; a saving error never blocks opening (`vaultLocale.ts`, 6 tests); **import of a proprietary third-party (Windows) tool removed** (already detailed in 1.0.10: only `~/.ssh/config` and Remmina remain); documentation cleaned up (README introduction, architecture, user guide) |
+| 2026-12-12 | 1.0.12 | **Automatic vault backup (optional)**: Settings → "Automatic backup"; copies the encrypted file (`harakats-vault-YYYYMMDD-HHMMSS.hrk`, 0600) to a folder of your choice, with adjustable number of copies and interval (1 to 1440 min, 10 by default), a final copy on lock and on exit, rotation limited to those files only, a no-hard-link fallback for FAT/exFAT/NAS, a toast on failure (§6.1); **accessibility**: focus stays inside modal dialogs and the palette (stack-aware focus trap, `focusin` safety net), the ☰ menu works with the keyboard (arrows, Home, End, looping Tab, Escape), named ✕ buttons; title "Settings" instead of "Vault settings"; **logging** of previously silent event-emit and audit-write errors; **dependencies**: `p521` 0.14.1 (RUSTSEC-2026-0662), `serde` 1.0.230 and `pin-project-lite` 0.2.19 (yanked versions); **supply chain**: build provenance attestation and CycloneDX SBOM in the release workflow, `cargo audit` in the dev image; **internal quality**: no `unwrap()` left in production (`lock()` helper, clean errors in import), `commands.rs`, `session.rs` and `sessions.rs` split into modules (pure move), 218 Rust and 250 UI tests |

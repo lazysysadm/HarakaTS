@@ -16,6 +16,7 @@ use tauri::{AppHandle, Emitter, Manager};
 use tokio::sync::Notify;
 
 use crate::state::AppState;
+use crate::sync::lock;
 
 const TICK: Duration = Duration::from_secs(5);
 const PROBE_TIMEOUT: Duration = Duration::from_secs(2);
@@ -41,7 +42,7 @@ pub fn spawn(app: AppHandle) {
 /// Dernier résultat connu : identifiant de connexion → joignable.
 #[tauri::command]
 pub fn status_snapshot() -> HashMap<String, bool> {
-    last().lock().unwrap().clone()
+    lock(last()).clone()
 }
 
 /// Relance un cycle tout de suite (réglage modifié, déverrouillage).
@@ -119,13 +120,16 @@ async fn run(app: AppHandle) {
         let cfg = read_config(&app).await;
         if !cfg.enabled {
             let had = {
-                let mut l = last().lock().unwrap();
+                let mut l = lock(last());
                 let had = !l.is_empty();
                 l.clear();
                 had
             };
-            if had {
-                let _ = app.emit("status://update", HashMap::<String, bool>::new());
+            if had && let Err(e) = app.emit("status://update", HashMap::<String, bool>::new()) {
+                tracing::warn!(
+                    event = "status://update",
+                    "émission d'événement échouée : {e}"
+                );
             }
             last_run = None;
             continue;
@@ -163,7 +167,7 @@ async fn run(app: AppHandle) {
             })
             .collect();
         let changed = {
-            let mut l = last().lock().unwrap();
+            let mut l = lock(last());
             if *l == map {
                 false
             } else {
@@ -171,8 +175,11 @@ async fn run(app: AppHandle) {
                 true
             }
         };
-        if changed {
-            let _ = app.emit("status://update", map);
+        if changed && let Err(e) = app.emit("status://update", map) {
+            tracing::warn!(
+                event = "status://update",
+                "émission d'événement échouée : {e}"
+            );
         }
     }
 }

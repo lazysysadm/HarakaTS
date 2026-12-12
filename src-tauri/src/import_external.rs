@@ -268,6 +268,7 @@ pub async fn import_external_apply(
     let vault = inner.vault.as_mut().ok_or(LOCKED)?;
     let report = import::apply(vault, &stored.plan, &stored.keys).map_err(|e| e.to_string())?;
     vault.save().map_err(|e| e.to_string())?;
+    crate::auto_backup::schedule(&state, &vault.store.settings);
     haraka_core::audit::append(
         vault.data_dir(),
         "import_external",

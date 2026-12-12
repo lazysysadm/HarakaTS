@@ -3209,7 +3209,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT License
 
-Utilisé par : `ecdsa 0.17.0`, `ed25519 3.0.0`, `rfc6979 0.6.0`, `signature 3.0.0`
+Utilisé par : `ecdsa 0.17.1`, `ed25519 3.0.0`, `rfc6979 0.6.0`, `signature 3.0.0`
 
 ```text
 Copyright (c) 2018-2026 RustCrypto Developers
@@ -3861,7 +3861,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT License
 
-Utilisé par : `elliptic-curve 0.14.3`, `p256 0.14.0`, `p521 0.14.0`, `password-hash 0.6.1`
+Utilisé par : `elliptic-curve 0.14.3`, `p256 0.14.0`, `p521 0.14.1`, `password-hash 0.6.1`
 
 ```text
 Copyright (c) 2020-2026 RustCrypto Developers
@@ -5722,7 +5722,7 @@ SOFTWARE.
 
 ### MIT License
 
-Utilisé par : `haraka-core 1.0.11`, `haraka-ssh 1.0.11`, `harakats 1.0.11`, `xtask 1.0.11`, `brotli-decompressor 6.3.2`, `chrono 0.4.45`, `delegate 0.13.5`, `dlopen2 0.8.2`, `dlopen2_derive 0.4.3`, `dpi 0.1.2`, `md5 0.8.1`
+Utilisé par : `haraka-core 1.0.12`, `haraka-ssh 1.0.12`, `harakats 1.0.12`, `xtask 1.0.12`, `brotli-decompressor 6.3.2`, `chrono 0.4.45`, `delegate 0.13.5`, `dlopen2 0.8.2`, `dlopen2_derive 0.4.3`, `dpi 0.1.2`, `md5 0.8.1`
 
 ```text
 MIT License
@@ -5987,7 +5987,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT License
 
-Utilisé par : `adler2 2.0.1`, `anyhow 1.0.104`, `async-trait 0.1.92`, `camino 1.2.6`, `cargo-platform 0.1.9`, `cargo_metadata 0.19.2`, `curve25519-dalek-derive 0.1.1`, `displaydoc 0.2.7`, `dtoa 1.0.11`, `dyn-clone 1.0.20`, `endi 1.1.1`, `erased-serde 0.4.11`, `fastrand 2.5.0`, `group 0.14.0`, `itoa 1.0.19`, `lazy_static 1.5.1`, `linux-raw-sys 0.12.1`, `once_cell 1.21.4`, `ordered-stream 0.2.0`, `pin-project-lite 0.2.18`, `proc-macro-crate 1.3.1`, `proc-macro-crate 2.0.2`, `proc-macro2 1.0.107`, `quote 1.0.47`, `rustix 1.1.6`, `rustversion 1.0.23`, `semver 1.0.28`, `serde-untagged 0.1.9`, `serde 1.0.229`, `serde_bytes 0.11.19`, `serde_core 1.0.229`, `serde_derive 1.0.229`, `serde_derive_internals 0.29.1`, `serde_json 1.0.157`, `serde_repr 0.1.21`, `servo_arc 0.4.3`, `syn 1.0.109`, `syn 2.0.119`, `syn 3.0.10`, `thiserror-impl 1.0.69`, `thiserror-impl 2.0.21`, `thiserror 1.0.69`, `thiserror 2.0.21`, `typeid 1.0.3`, `unicode-ident 1.0.27`, `x11-dl 2.21.0`, `x11 2.21.0`, `zmij 1.0.23`
+Utilisé par : `adler2 2.0.1`, `anyhow 1.0.104`, `async-trait 0.1.92`, `camino 1.2.6`, `cargo-platform 0.1.9`, `cargo_metadata 0.19.2`, `curve25519-dalek-derive 0.1.1`, `displaydoc 0.2.7`, `dtoa 1.0.11`, `dyn-clone 1.0.20`, `endi 1.1.1`, `erased-serde 0.4.11`, `fastrand 2.5.0`, `group 0.14.0`, `itoa 1.0.19`, `lazy_static 1.5.1`, `linux-raw-sys 0.12.1`, `once_cell 1.21.4`, `ordered-stream 0.2.0`, `pin-project-lite 0.2.19`, `proc-macro-crate 1.3.1`, `proc-macro-crate 2.0.2`, `proc-macro2 1.0.107`, `quote 1.0.47`, `rustix 1.1.6`, `rustversion 1.0.23`, `semver 1.0.28`, `serde-untagged 0.1.9`, `serde 1.0.230`, `serde_bytes 0.11.19`, `serde_core 1.0.230`, `serde_derive 1.0.230`, `serde_derive_internals 0.29.1`, `serde_json 1.0.157`, `serde_repr 0.1.21`, `servo_arc 0.4.3`, `syn 1.0.109`, `syn 2.0.119`, `syn 3.0.10`, `thiserror-impl 1.0.69`, `thiserror-impl 2.0.21`, `thiserror 1.0.69`, `thiserror 2.0.21`, `typeid 1.0.3`, `unicode-ident 1.0.27`, `x11-dl 2.21.0`, `x11 2.21.0`, `zmij 1.0.23`
 
 ```text
 Permission is hereby granted, free of charge, to any
@@ -8029,7 +8029,7 @@ PERFORMANCE OF THIS SOFTWARE.
 
 ### Apache-2.0
 
-Paquets : `@eslint/config-array 0.21.2`, `@eslint/config-helpers 0.4.2`, `@eslint/core 0.17.0`, `@eslint/object-schema 2.1.7`, `@eslint/plugin-kit 0.4.1`, `@humanfs/core 0.19.2`, `@humanfs/node 0.16.8`, `@humanfs/types 0.15.0`, `@humanwhocodes/module-importer 1.0.1`, `@humanwhocodes/retry 0.4.3`, `aria-query 5.3.1`, `axobject-query 4.1.0`, `detect-libc 2.1.2`, `eslint-visitor-keys 3.4.3, 4.2.1, 5.0.1`, `expect-type 1.4.0`, `typescript 5.9.3`
+Paquets : `@eslint/config-array 0.21.2`, `@eslint/config-helpers 0.4.2`, `@eslint/core 0.17.0`, `@eslint/object-schema 2.1.7`, `@eslint/plugin-kit 0.4.1`, `@humanfs/core 0.19.2`, `@humanfs/node 0.16.8`, `@humanfs/types 0.15.0`, `@humanwhocodes/module-importer 1.0.1`, `@humanwhocodes/retry 0.4.3`, `aria-query 5.3.0, 5.3.1`, `axobject-query 4.1.0`, `detect-libc 2.1.2`, `eslint-visitor-keys 3.4.3, 4.2.1, 5.0.1`, `expect-type 1.4.0`, `typescript 5.9.3`, `xml-name-validator 5.0.0`
 
 Texte (@eslint/config-array 0.21.2) :
 
@@ -8238,7 +8238,7 @@ Texte (@eslint/config-array 0.21.2) :
 
 ```
 
-Texte (aria-query 5.3.1) :
+Texte (aria-query 5.3.0, 5.3.1) :
 
 ```text
 Apache License
@@ -9117,6 +9117,188 @@ END OF TERMS AND CONDITIONS
 
 ```
 
+Texte (xml-name-validator 5.0.0) :
+
+```text
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+```
+
 ### Apache-2.0 OR MIT
 
 Paquets : `@tauri-apps/api 2.12.5`
@@ -9150,7 +9332,24 @@ SOFTWARE.
 
 ### BSD-2-Clause
 
-Paquets : `eslint-scope 8.4.0`, `espree 10.4.0`, `esrecurse 4.3.0`, `estraverse 5.3.0`, `esutils 2.0.3`, `uri-js 4.4.1`
+Paquets : `entities 9.0.0`, `eslint-scope 8.4.0`, `espree 10.4.0`, `esrecurse 4.3.0`, `estraverse 5.3.0`, `esutils 2.0.3`, `uri-js 4.4.1`, `webidl-conversions 8.0.1`
+
+Texte (entities 9.0.0) :
+
+```text
+Copyright (c) Felix Böhm
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+```
 
 Texte (eslint-scope 8.4.0) :
 
@@ -9228,9 +9427,27 @@ The views and conclusions contained in the software and documentation are those 
 
 ```
 
+Texte (webidl-conversions 8.0.1) :
+
+```text
+# The BSD 2-Clause License
+
+Copyright (c) 2014, Domenic Denicola
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+```
+
 ### BSD-3-Clause
 
-Paquets : `esquery 1.7.0`, `source-map-js 1.2.4`
+Paquets : `esquery 1.7.0`, `source-map-js 1.2.4`, `tough-cookie 6.1.0`
 
 Texte (source-map-js 1.2.4) :
 
@@ -9266,9 +9483,27 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ```
 
+Texte (tough-cookie 6.1.0) :
+
+```text
+Copyright (c) 2015, Salesforce.com, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of Salesforce.com nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+```
+
 ### BlueOak-1.0.0
 
-Paquets : `@isaacs/nonrecursive-glob-match 1.1.0`, `minimatch 11.0.9`
+Paquets : `@isaacs/nonrecursive-glob-match 1.1.0`, `lru-cache 11.5.4`, `minimatch 11.0.9`
 
 Texte (@isaacs/nonrecursive-glob-match 1.1.0) :
 
@@ -9394,7 +9629,7 @@ software or this license, under any kind of legal claim._**
 
 ### ISC
 
-Paquets : `flatted 3.4.4`, `glob-parent 6.0.2`, `isexe 2.0.0`, `minimatch 3.1.5`, `picocolors 1.1.1`, `semver 7.8.6`, `which 2.0.2`
+Paquets : `flatted 3.4.4`, `glob-parent 6.0.2`, `isexe 2.0.0`, `minimatch 3.1.5`, `picocolors 1.1.1`, `saxes 6.0.0`, `semver 7.8.6`, `which 2.0.2`
 
 Texte (flatted 3.4.4) :
 
@@ -9482,7 +9717,35 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ### MIT
 
-Paquets : `@codemirror/autocomplete 6.20.4`, `@codemirror/commands 6.11.1`, `@codemirror/lang-angular 0.1.4`, `@codemirror/lang-cpp 6.0.3`, `@codemirror/lang-css 6.3.1`, `@codemirror/lang-go 6.0.1`, `@codemirror/lang-html 6.4.12`, `@codemirror/lang-java 6.0.2`, `@codemirror/lang-javascript 6.2.5`, `@codemirror/lang-jinja 6.0.1`, `@codemirror/lang-json 6.0.2`, `@codemirror/lang-less 6.0.2`, `@codemirror/lang-liquid 6.3.3`, `@codemirror/lang-markdown 6.5.2`, `@codemirror/lang-php 6.0.2`, `@codemirror/lang-python 6.2.1`, `@codemirror/lang-rust 6.0.2`, `@codemirror/lang-sass 6.0.2`, `@codemirror/lang-sql 6.10.0`, `@codemirror/lang-vue 0.1.3`, `@codemirror/lang-wast 6.0.2`, `@codemirror/lang-xml 6.1.0`, `@codemirror/lang-yaml 6.1.3`, `@codemirror/language 6.13.1`, `@codemirror/language-data 6.5.2`, `@codemirror/legacy-modes 6.5.5`, `@codemirror/lint 6.9.8`, `@codemirror/merge 6.12.3`, `@codemirror/search 6.7.2`, `@codemirror/state 6.7.6`, `@codemirror/streamparser 6.0.0`, `@codemirror/view 6.43.15`, `@eslint-community/eslint-utils 4.10.1`, `@eslint-community/regexpp 4.12.3`, `@eslint/eslintrc 3.3.7`, `@eslint/js 9.39.5`, `@jridgewell/gen-mapping 0.3.13`, `@jridgewell/remapping 2.3.5`, `@jridgewell/resolve-uri 3.1.3`, `@jridgewell/sourcemap-codec 1.6.0`, `@jridgewell/trace-mapping 0.3.31`, `@lezer/common 1.5.5`, `@lezer/cpp 1.1.6`, `@lezer/css 1.3.9`, `@lezer/go 1.0.1`, `@lezer/highlight 1.2.5`, `@lezer/html 1.3.13`, `@lezer/java 1.1.5`, `@lezer/javascript 1.5.6`, `@lezer/json 1.0.3`, `@lezer/lr 1.4.12`, `@lezer/markdown 1.8.1`, `@lezer/php 1.0.6`, `@lezer/python 1.1.19`, `@lezer/rust 1.0.3`, `@lezer/sass 1.1.0`, `@lezer/xml 1.0.6`, `@lezer/yaml 1.0.4`, `@marijn/find-cluster-break 1.0.4`, `@oxc-project/types 0.156.0`, `@rolldown/binding-linux-x64-gnu 1.2.19`, `@rolldown/pluginutils 1.1.1`, `@sveltejs/acorn-typescript 1.0.13`, `@sveltejs/load-config 0.2.3`, `@sveltejs/vite-plugin-svelte 7.3.1`, `@types/chai 5.2.3`, `@types/deep-eql 4.0.2`, `@types/estree 1.0.10`, `@types/json-schema 7.0.15`, `@typescript-eslint/eslint-plugin 8.73.0`, `@typescript-eslint/parser 8.73.0`, `@typescript-eslint/project-service 8.73.0`, `@typescript-eslint/scope-manager 8.73.0`, `@typescript-eslint/tsconfig-utils 8.73.0`, `@typescript-eslint/type-utils 8.73.0`, `@typescript-eslint/types 8.73.0`, `@typescript-eslint/typescript-estree 8.73.0`, `@typescript-eslint/utils 8.73.0`, `@typescript-eslint/visitor-keys 8.73.0`, `@vitest/mocker 5.1.1`, `@vitest/spy 5.1.1`, `acorn 8.19.0`, `acorn-jsx 5.3.2`, `ajv 6.15.0`, `ansi-styles 4.3.0`, `assertion-error 2.0.1`, `balanced-match 1.0.2, 4.0.4`, `brace-expansion 1.1.22, 5.0.13`, `callsites 3.1.0`, `chai 6.3.0`, `chalk 4.1.2`, `chokidar 4.0.3`, `clsx 2.1.1`, `color-convert 2.0.1`, `color-name 1.1.4`, `concat-map 0.0.1`, `crelt 1.0.7`, `cross-spawn 7.0.6`, `debug 4.4.3`, `deep-is 0.1.4`, `deepmerge 4.3.1`, `devalue 5.9.4`, `es-module-lexer 2.3.2`, `escape-string-regexp 4.0.0`, `eslint 9.39.5`, `esm-env 1.2.2`, `esrap 2.4.2`, `estree-walker 3.0.3`, `fast-deep-equal 3.1.3`, `fast-json-stable-stringify 2.1.0`, `fast-levenshtein 2.0.6`, `fdir 6.5.0`, `file-entry-cache 8.0.0`, `find-up 5.0.0`, `flat-cache 4.0.1`, `fuzzysort 4.0.2`, `globals 14.0.0`, `has-flag 4.0.0`, `ignore 5.3.2, 7.0.16`, `import-fresh 3.3.1`, `imurmurhash 0.1.4`, `is-extglob 2.1.1`, `is-glob 4.0.3`, `is-reference 3.0.3`, `js-yaml 4.3.2`, `json-buffer 3.0.1`, `json-schema-traverse 0.4.1`, `json-stable-stringify-without-jsonify 1.0.1`, `keyv 4.5.4`, `levn 0.4.1`, `locate-character 3.0.0`, `locate-path 6.0.0`, `lodash.merge 4.6.2`, `magic-string 0.30.21, 1.4.5`, `mri 1.2.0`, `ms 2.1.3`, `nanoid 3.3.20`, `natural-compare 1.4.0`, `obug 2.2.1, 3.0.0`, `optionator 0.9.4`, `p-limit 3.1.0`, `p-locate 5.0.0`, `parent-module 1.0.1`, `path-exists 4.0.0`, `path-key 3.1.1`, `picomatch 4.0.7`, `postcss 8.5.33`, `prelude-ls 1.2.1`, `punycode 2.3.1`, `readdirp 4.1.2`, `resolve-from 4.0.0`, `rolldown 1.2.19`, `sade 1.8.1`, `shebang-command 2.0.0`, `shebang-regex 3.0.0`, `std-env 4.3.0`, `strip-json-comments 3.1.1`, `style-mod 4.1.5`, `supports-color 7.2.0`, `svelte 5.58.0`, `svelte-check 4.7.8`, `tinybench 6.2.4`, `tinyexec 1.3.1`, `tinyglobby 0.2.17`, `ts-api-utils 2.5.0`, `type-check 0.4.0`, `typescript-eslint 8.73.0`, `vite 8.3.8`, `vitefu 1.1.4`, `vitest 5.1.1`, `w3c-keyname 2.2.8`, `why-is-node-running 3.2.1`, `word-wrap 1.2.5`, `yocto-queue 0.1.0`, `zimmerframe 1.1.5`
+Paquets : `@babel/code-frame 7.29.17`, `@babel/helper-validator-identifier 7.29.17`, `@babel/runtime 7.29.17`, `@codemirror/autocomplete 6.20.4`, `@codemirror/commands 6.11.1`, `@codemirror/lang-angular 0.1.4`, `@codemirror/lang-cpp 6.0.3`, `@codemirror/lang-css 6.3.1`, `@codemirror/lang-go 6.0.1`, `@codemirror/lang-html 6.4.12`, `@codemirror/lang-java 6.0.2`, `@codemirror/lang-javascript 6.2.5`, `@codemirror/lang-jinja 6.0.1`, `@codemirror/lang-json 6.0.2`, `@codemirror/lang-less 6.0.2`, `@codemirror/lang-liquid 6.3.3`, `@codemirror/lang-markdown 6.5.2`, `@codemirror/lang-php 6.0.2`, `@codemirror/lang-python 6.2.1`, `@codemirror/lang-rust 6.0.2`, `@codemirror/lang-sass 6.0.2`, `@codemirror/lang-sql 6.10.0`, `@codemirror/lang-vue 0.1.3`, `@codemirror/lang-wast 6.0.2`, `@codemirror/lang-xml 6.1.0`, `@codemirror/lang-yaml 6.1.3`, `@codemirror/language 6.13.1`, `@codemirror/language-data 6.5.2`, `@codemirror/legacy-modes 6.5.5`, `@codemirror/lint 6.9.8`, `@codemirror/merge 6.12.3`, `@codemirror/search 6.7.2`, `@codemirror/state 6.7.6`, `@codemirror/streamparser 6.0.0`, `@codemirror/view 6.43.15`, `@eslint-community/eslint-utils 4.10.1`, `@eslint-community/regexpp 4.12.3`, `@eslint/eslintrc 3.3.7`, `@eslint/js 9.39.5`, `@exodus/bytes 1.16.0`, `@jridgewell/gen-mapping 0.3.13`, `@jridgewell/remapping 2.3.5`, `@jridgewell/resolve-uri 3.1.3`, `@jridgewell/sourcemap-codec 1.6.0`, `@jridgewell/trace-mapping 0.3.31`, `@lezer/common 1.5.5`, `@lezer/cpp 1.1.6`, `@lezer/css 1.3.9`, `@lezer/go 1.0.1`, `@lezer/highlight 1.2.5`, `@lezer/html 1.3.13`, `@lezer/java 1.1.5`, `@lezer/javascript 1.5.6`, `@lezer/json 1.0.3`, `@lezer/lr 1.4.12`, `@lezer/markdown 1.8.1`, `@lezer/php 1.0.6`, `@lezer/python 1.1.19`, `@lezer/rust 1.0.3`, `@lezer/sass 1.1.0`, `@lezer/xml 1.0.6`, `@lezer/yaml 1.0.4`, `@marijn/find-cluster-break 1.0.4`, `@oxc-project/types 0.156.0`, `@rolldown/binding-linux-x64-gnu 1.2.19`, `@rolldown/pluginutils 1.1.1`, `@sveltejs/acorn-typescript 1.0.13`, `@sveltejs/load-config 0.2.3`, `@sveltejs/vite-plugin-svelte 7.3.1`, `@testing-library/dom 10.4.2`, `@testing-library/svelte 5.4.2`, `@testing-library/svelte-core 1.1.3`, `@types/aria-query 5.0.4`, `@types/chai 5.2.3`, `@types/deep-eql 4.0.2`, `@types/estree 1.0.10`, `@types/json-schema 7.0.15`, `@typescript-eslint/eslint-plugin 8.73.0`, `@typescript-eslint/parser 8.73.0`, `@typescript-eslint/project-service 8.73.0`, `@typescript-eslint/scope-manager 8.73.0`, `@typescript-eslint/tsconfig-utils 8.73.0`, `@typescript-eslint/type-utils 8.73.0`, `@typescript-eslint/types 8.73.0`, `@typescript-eslint/typescript-estree 8.73.0`, `@typescript-eslint/utils 8.73.0`, `@typescript-eslint/visitor-keys 8.73.0`, `@vitest/mocker 5.1.1`, `@vitest/spy 5.1.1`, `acorn 8.19.0`, `acorn-jsx 5.3.2`, `ajv 6.15.0`, `ansi-regex 5.0.1`, `ansi-styles 4.3.0, 5.2.0`, `assertion-error 2.0.1`, `balanced-match 1.0.2, 4.0.4`, `bcp-47 2.1.2`, `bcp-47-match 2.0.3`, `brace-expansion 1.1.22, 5.0.13`, `callsites 3.1.0`, `chai 6.3.0`, `chalk 4.1.2`, `chokidar 4.0.3`, `clsx 2.1.1`, `color-convert 2.0.1`, `color-name 1.1.4`, `concat-map 0.0.1`, `crelt 1.0.7`, `cross-spawn 7.0.6`, `data-urls 8.0.0`, `debug 4.4.3`, `decimal.js 10.6.0`, `deep-is 0.1.4`, `deepmerge 4.3.1`, `dequal 2.0.3`, `devalue 5.9.4`, `dom-accessibility-api 0.5.16`, `es-module-lexer 2.3.2`, `escape-string-regexp 4.0.0`, `eslint 9.39.5`, `esm-env 1.2.2`, `esrap 2.4.2`, `estree-walker 3.0.3`, `fast-deep-equal 3.1.3`, `fast-json-stable-stringify 2.1.0`, `fast-levenshtein 2.0.6`, `fdir 6.5.0`, `file-entry-cache 8.0.0`, `find-up 5.0.0`, `flat-cache 4.0.1`, `fuzzysort 4.0.2`, `globals 14.0.0`, `has-flag 4.0.0`, `html-encoding-sniffer 7.0.0`, `ignore 5.3.2, 7.0.16`, `import-fresh 3.3.1`, `imurmurhash 0.1.4`, `is-alphabetical 2.0.1`, `is-alphanumerical 2.0.1`, `is-decimal 2.0.1`, `is-extglob 2.1.1`, `is-glob 4.0.3`, `is-potential-custom-element-name 1.0.1`, `is-reference 3.0.3`, `js-tokens 4.0.0`, `js-yaml 4.3.2`, `jsdom 31.0.1`, `json-buffer 3.0.1`, `json-schema-traverse 0.4.1`, `json-stable-stringify-without-jsonify 1.0.1`, `keyv 4.5.4`, `levn 0.4.1`, `locate-character 3.0.0`, `locate-path 6.0.0`, `lodash.merge 4.6.2`, `lz-string 1.5.0`, `magic-string 0.30.21, 1.4.5`, `mri 1.2.0`, `ms 2.1.3`, `nanoid 3.3.20`, `natural-compare 1.4.0`, `obug 2.2.1, 3.0.0`, `optionator 0.9.4`, `p-limit 3.1.0`, `p-locate 5.0.0`, `parent-module 1.0.1`, `parse5 8.1.1`, `parse5-parser-stream 8.1.1`, `path-exists 4.0.0`, `path-key 3.1.1`, `picomatch 4.0.7`, `postcss 8.5.33`, `prelude-ls 1.2.1`, `pretty-format 27.5.1`, `punycode 2.3.1`, `react-is 17.0.2`, `readdirp 4.1.2`, `resolve-from 4.0.0`, `rolldown 1.2.19`, `sade 1.8.1`, `shebang-command 2.0.0`, `shebang-regex 3.0.0`, `std-env 4.3.0`, `strip-json-comments 3.1.1`, `style-mod 4.1.5`, `supports-color 7.2.0`, `svelte 5.58.0`, `svelte-check 4.7.8`, `tinybench 6.2.4`, `tinyexec 1.3.1`, `tinyglobby 0.2.17`, `tldts 7.6.6`, `tldts-core 7.6.6`, `tr46 7.0.0`, `ts-api-utils 2.5.0`, `type-check 0.4.0`, `typescript-eslint 8.73.0`, `undici 8.14.1`, `vite 8.3.8`, `vitefu 1.1.4`, `vitest 5.1.1`, `w3c-keyname 2.2.8`, `w3c-xmlserializer 6.0.0`, `whatwg-mimetype 5.0.0`, `whatwg-url 17.3.0`, `why-is-node-running 3.2.1`, `word-wrap 1.2.5`, `xmlchars 2.2.0`, `yocto-queue 0.1.0`, `zimmerframe 1.1.5`
+
+Texte (@babel/code-frame 7.29.17) :
+
+```text
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+```
 
 Texte (@codemirror/autocomplete 6.20.4) :
 
@@ -9668,6 +9931,33 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+```
+
+Texte (@exodus/bytes 1.16.0) :
+
+```text
+MIT License
+
+Copyright (c) 2024-2025 Exodus Movement
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ```
 
@@ -9976,7 +10266,60 @@ SOFTWARE.
 
 ```
 
-Texte (@types/chai 5.2.3) :
+Texte (@testing-library/dom 10.4.2) :
+
+```text
+The MIT License (MIT)
+Copyright (c) 2017 Kent C. Dodds
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+Texte (@testing-library/svelte 5.4.2) :
+
+```text
+MIT License
+
+Copyright (c) 2019 Ben Monro <ben.monro@gmail.com> (https://github.com/benmonro)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+Texte (@types/aria-query 5.0.4) :
 
 ```text
     MIT License
@@ -10500,6 +10843,19 @@ THE SOFTWARE.
 
 ```
 
+Texte (data-urls 8.0.0) :
+
+```text
+Copyright © Domenic Denicola <d@domenic.me>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
 Texte (debug 4.4.3) :
 
 ```text
@@ -10564,6 +10920,33 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
+Texte (dom-accessibility-api 0.5.16) :
+
+```text
+MIT License
+
+Copyright (c) 2020 Sebastian Silbermann
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ```
 
@@ -10882,6 +11265,33 @@ THE SOFTWARE.
 
 ```
 
+Texte (js-tokens 4.0.0) :
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2014, 2015, 2016, 2017, 2018 Simon Lydell
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+```
+
 Texte (js-yaml 4.3.2) :
 
 ```text
@@ -10906,6 +11316,152 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+```
+
+Texte (jsdom 31.0.1) :
+
+```text
+MIT License
+
+jsdom:
+Copyright (c) 2010 Elijah Insua
+
+CSS implementation derived from cdoublev/css:
+https://github.com/cdoublev/css/tree/27fc904439ddb97d84cb701a7429f2f384114103
+Copyright (c) Guillaume Lebas
+
+Generated CSS grammar data derived from CSSTree:
+https://github.com/csstree/csstree
+Copyright (C) 2016-2026 by Roman Dvornov
+
+Generated CSS grammar and property data derived from webref:
+https://github.com/w3c/webref
+Copyright (c) 2020 World Wide Web Consortium
+
+Generated bidirectional character data derived from node-unicode:
+https://github.com/node-unicode/unicode-17.0.0
+Copyright Mathias Bynens <https://mathiasbynens.be/>
+
+The following MIT license applies to the above material. Additional notices
+for the CSS Color 4 algorithms and Unicode data follow it.
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+------------------------------------------------------------------------
+
+W3C Software and Document License (2023)
+https://www.w3.org/copyright/software-license-2023/
+
+This software includes material copied from or derived from CSS Color
+Module Level 4, https://drafts.csswg.org/css-color-4/conversions.js.
+Copyright © 2026 World Wide Web Consortium. Modified for jsdom in
+lib/jsdom/living/css/utils/color-spaces.js.
+
+This work is being provided by the copyright holders under the following
+license.
+
+License
+
+By obtaining and/or copying this work, you (the licensee) agree that you
+have read, understood, and will comply with the following terms and
+conditions.
+
+Permission to copy, modify, and distribute this work, with or without
+modification, for any purpose and without fee or royalty is hereby
+granted, provided that you include the following on ALL copies of the
+work or portions thereof, including modifications:
+
+- The full text of this NOTICE in a location viewable to users of the
+  redistributed or derivative work.
+- Any pre-existing intellectual property disclaimers, notices, or terms
+  and conditions. If none exist, the W3C software and document short
+  notice should be included.
+- Notice of any changes or modifications, through a copyright statement
+  on the new code or document such as "This software or document includes
+  material copied from or derived from [title and URI of the W3C
+  document]. Copyright © [$year-of-document] World Wide Web Consortium .
+  https://www.w3.org/copyright/software-license-2023/ "
+
+Disclaimers
+
+THIS WORK IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO
+REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO, WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR
+PURPOSE OR THAT THE USE OF THE SOFTWARE OR DOCUMENT WILL NOT INFRINGE ANY
+THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR
+CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE SOFTWARE OR DOCUMENT.
+
+The name and trademarks of copyright holders may NOT be used in
+advertising or publicity pertaining to the work without specific, written
+prior permission. Title to copyright in this work will at all times
+remain with copyright holders.
+
+------------------------------------------------------------------------
+
+Unicode Character Database 17.0.0, used for bidirectional character data:
+https://www.unicode.org/Public/17.0.0/ucd/
+© 2025 Unicode®, Inc.
+Unicode and the Unicode Logo are registered trademarks of Unicode, Inc.
+in the U.S. and other countries.
+
+UNICODE LICENSE V3
+https://www.unicode.org/license.txt
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2026 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
 
 ```
 
@@ -11015,6 +11571,33 @@ Files located in the node_modules and vendor directories are externally
 maintained libraries used by this software which have their own
 licenses; we recommend you read them, as their terms may differ from the
 terms above.
+
+```
+
+Texte (lz-string 1.5.0) :
+
+```text
+MIT License
+
+Copyright (c) 2013 pieroxy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ```
 
@@ -11140,6 +11723,31 @@ SOFTWARE.
 
 ```
 
+Texte (parse5 8.1.1) :
+
+```text
+Copyright (c) 2013-2019 Ivan Nikulin (ifaaan@gmail.com, https://github.com/inikulin)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+```
+
 Texte (picomatch 4.0.7) :
 
 ```text
@@ -11190,6 +11798,33 @@ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
+Texte (pretty-format 27.5.1) :
+
+```text
+MIT License
+
+Copyright (c) Facebook, Inc. and its affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ```
 
@@ -11398,6 +12033,52 @@ SOFTWARE.
 
 ```
 
+Texte (tldts 7.6.6) :
+
+```text
+Copyright (c) 2017 Thomas Parisot, 2018 Rémi Berson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
+Texte (tr46 7.0.0) :
+
+```text
+The MIT License (MIT)
+
+Copyright (c) Sebastian Mayr
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
 Texte (ts-api-utils 2.5.0) :
 
 ```text
@@ -11421,6 +12102,33 @@ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
 CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
+Texte (undici 8.14.1) :
+
+```text
+MIT License
+
+Copyright (c) Matteo Collina and Undici contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ```
 
@@ -14565,6 +15273,64 @@ THE SOFTWARE.
 
 ```
 
+Texte (w3c-xmlserializer 6.0.0) :
+
+```text
+The MIT License (MIT)
+=====================
+
+Copyright © Sebastian Mayr
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the “Software”), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
+Texte (whatwg-url 17.3.0) :
+
+```text
+The MIT License (MIT)
+
+Copyright (c) Sebastian Mayr
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+```
+
 Texte (why-is-node-running 3.2.1) :
 
 ```text
@@ -14589,6 +15355,30 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+```
+
+Texte (xmlchars 2.2.0) :
+
+```text
+Copyright Louis-Dominique Dubeau and contributors to xmlchars
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 

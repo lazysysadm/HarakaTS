@@ -155,7 +155,8 @@ target/release/harakats
 
 ### 5.1 Premier démarrage (M1 — disponible)
 
-1. Lancer HarakaTS → écran de création du coffre.
+1. Lancer HarakaTS → écran de création du coffre (un **sélecteur de langue** est disponible en haut
+   de l'écran, cf. §5.12).
 2. Choisir un **mot de passe maître** robuste (phrase de passe longue recommandée).
    Il chiffre tout ; **oublié = données perdues** (aucune porte dérobée).
 3. Les paramètres Argon2id sont calibrés automatiquement (~0,5–1 s sur ta machine).
@@ -440,6 +441,8 @@ d'avertissements.
   toutes les sessions au verrouillage » (décoché) : les sessions SSH et les tunnels restent ouverts, les
   terminaux sont **masqués** pendant le verrouillage et reviennent au déverrouillage. Contrepartie :
   les connexions restent actives et les secrets déjà utilisés restent en mémoire jusqu'à leur fermeture.
+  Si la sauvegarde automatique (§6.1) est activée et que des modifications n'ont pas encore été
+  copiées, une copie externe est faite au verrouillage, sans attendre l'intervalle.
 
 ### 5.10 Fenêtre principale
 
@@ -485,9 +488,11 @@ aucun conflit avec la licence MIT du projet.
 ### 5.12 Langues (i18n)
 
 **Langues livrées** : Français (référence), English, Italiano, Deutsch, Español, Português.
-Réglages → **Langue** (liste générée automatiquement). Avant le déverrouillage du coffre (écran de
-mot de passe), la langue est celle mémorisée au dernier choix, sinon celle du système si elle est
-supportée, sinon le français ; après déverrouillage, c'est le réglage du coffre.
+Réglages → **Langue** (liste générée automatiquement). Les **écrans de démarrage** (création et
+déverrouillage du coffre) portent un **sélecteur de langue** : il traduit l'écran en direct et le
+choix est enregistré dans les réglages du coffre (à la création ; au déverrouillage, seulement si
+vous l'y avez changé). Sinon, avant déverrouillage : langue mémorisée au dernier choix, puis celle
+du système si elle est supportée, sinon le français ; après déverrouillage, c'est le réglage du coffre.
 
 **Tout le texte est externalisé** : un fichier JSON par langue dans `ui/src/locales/<code>.json`
 (clés plates `section.nom`, paramètres `{nom}`, pluriels `clé_one` / `clé_other`). Le même fichier
@@ -593,6 +598,22 @@ keyring. Cocher chaque ligne ; toute case non cochée = anomalie à remonter ave
 données dans `./data/` (clé USB, dépôt synchronisé). Le coffre étant chiffré, la
 synchronisation cloud est sûre **si la passphrase est forte**.
 
+### 6.1 Sauvegarde automatique (copie externe)
+
+Réglages → « Sauvegarde automatique » : copie optionnelle du coffre (**déjà chiffré**,
+aucun secret ajouté) vers un dossier de votre choix (disque externe, NAS, dossier
+synchronisé) après un enregistrement réussi — au plus une copie toutes les N minutes (10 par défaut, réglable de 1 à 1440). Les modifications faites pendant ce délai ne sont pas perdues : elles sont copiées au prochain enregistrement, **au verrouillage** (manuel, inactivité, veille) et **à la fermeture** de l'application, sans attendre le délai. Si la dernière copie contient déjà tout, aucune copie en plus n'est faite.
+Fichiers `harakats-vault-AAAAMMJJ-HHMMSS.hrk` en 0600, jamais écrasés ; seules les N
+copies les plus récentes sont conservées (1 à 100, 10 par défaut) et **aucun autre
+fichier du dossier n'est touché**. Désactiver ne supprime rien ; un échec (dossier
+absent, disque plein, droits) n'interrompt jamais l'application — audit
+`auto_backup_failed` + message discret, `auto_backup` au succès.
+
+**Restaurer** : coffre fermé, copiez le fichier de sauvegarde voulu dans le dossier de
+données **à la place de** `vault.hrk`, puis déverrouillez avec votre passphrase maître.
+
+**À savoir** : la copie est protégée exactement comme le coffre (Argon2id + passphrase maître) ; une sauvegarde reste déchiffrable avec la passphrase qui était en vigueur **à sa création** (après un changement de passphrase maître, les anciennes copies demandent l'ancienne). La fermeture n'attend jamais plus de 3 secondes la copie finale (dossier réseau injoignable). Sur un disque FAT/exFAT ou un partage réseau, la copie fonctionne aussi (renommage à la place du lien dur).
+
 ## 7. Dépannage
 
 | Symptôme | Cause / solution |
@@ -671,3 +692,4 @@ synchronisation cloud est sûre **si la passphrase est forte**.
 | 2026-11-22 | 1.0.9 | **Hôtes connus : bouton « Tout effacer »** (réglages) : vide le known_hosts INTERNE de l'application (jamais `~/.ssh/known_hosts`), sauvegarde `known_hosts.BAK`, confirmation, audit `known_hosts_clear`, toast ; correctif du compteur « entrée(s) oubliée(s) » |
 | 2026-12-09 | 1.0.10 | **Terminal : bleu foncé remplacé par du violet** (palette ANSI 4 et 12, dossiers de `ls`) pour la lisibilité sur fond sombre ; **dépendances** : `curve25519-dalek` 5.0.0 → 5.1.0 et `serde_json` 1.0.154 → 1.0.157 (avis RustSec, `Cargo.lock` seulement) ; **import d'un outil tiers propriétaire (Windows) supprimé** (parseur, bouton, textes dans les 6 langues, tests et fixture) : les imports pris en charge sont `~/.ssh/config` et Remmina |
 | 2026-12-09 | 1.0.11 | **Sélecteur de langue au démarrage** : petit sélecteur (fr, en, it, de, es, pt) sur les écrans de création et de déverrouillage du coffre, traduction immédiate de l'écran ; le choix est enregistré dans les réglages du coffre (donc repris par les fenêtres natives GTK/VTE et conservé au déverrouillage) ; enregistré **avant** la publication du statut « déverrouillé » pour éviter que le tableau de bord ne relise l'ancienne langue ; une erreur d'enregistrement ne bloque jamais l'ouverture (`vaultLocale.ts`, 6 tests) ; **import d'un outil tiers propriétaire (Windows) supprimé** (déjà détaillé en 1.0.10 : seuls `~/.ssh/config` et Remmina restent) ; documentation nettoyée (introduction du README, architecture, mode d'emploi) |
+| 2026-12-12 | 1.0.12 | **Sauvegarde automatique du coffre (optionnelle)** : Réglages → « Sauvegarde automatique » ; copie du fichier chiffré (`harakats-vault-AAAAMMJJ-HHMMSS.hrk`, 0600) dans un dossier au choix, nombre de copies et intervalle (1 à 1440 min, 10 par défaut) réglables, copie finale au verrouillage et à la sortie, rotation limitée à ces seuls fichiers, repli sans lien dur pour FAT/exFAT/NAS, toast en cas d'échec (§6.1) ; **accessibilité** : le focus reste dans les fenêtres modales et la palette (piège de focus sensible à la pile, filet `focusin`), menu ☰ utilisable au clavier (flèches, Début, Fin, Tab qui boucle, Échap), boutons ✕ nommés ; titre « Réglages » au lieu de « Réglages du coffre » ; **journalisation** des erreurs d'émission d'événements et d'écriture d'audit auparavant silencieuses ; **dépendances** : `p521` 0.14.1 (RUSTSEC-2026-0662), `serde` 1.0.230 et `pin-project-lite` 0.2.19 (versions retirées) ; **chaîne de livraison** : attestation de provenance et SBOM CycloneDX dans le workflow de release, `cargo audit` dans l'image de dev ; **qualité interne** : plus aucun `unwrap()` en production (helper `lock()`, erreurs propres dans l'import), `commands.rs`, `session.rs` et `sessions.rs` découpés en modules (déplacement pur), 218 tests Rust et 250 tests UI |

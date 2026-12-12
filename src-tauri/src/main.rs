@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod auto_backup;
 mod commands;
 mod edit;
 mod i18n;
@@ -12,6 +13,7 @@ mod sessions;
 mod sftp;
 mod state;
 mod status;
+mod sync;
 mod tunnels;
 #[cfg(target_os = "linux")]
 mod vte;
@@ -46,7 +48,12 @@ fn main() {
             for warning in haraka_core::store::check_permissions(&dd) {
                 tracing::warn!("permissions : {warning}");
             }
-            let _ = haraka_core::audit::append(&dd, "app_start", None, None);
+            if let Err(e) = haraka_core::audit::append(&dd, "app_start", None, None) {
+                tracing::warn!(
+                    action = "app_start",
+                    "écriture du journal d'audit échouée : {e}"
+                );
+            }
             let (manager, events_rx) = sessions::new_manager();
             sessions::spawn_event_forwarder(events_rx, app.handle().clone());
             let (transfers, transfers_rx) = sftp::new_transfers(manager.clone());
@@ -75,6 +82,7 @@ fn main() {
             commands::vault_restore_backup,
             commands::settings_get,
             commands::settings_set,
+            commands::pick_folder,
             commands::export_bundle,
             commands::import_pick_and_preview,
             commands::import_apply,
@@ -159,8 +167,14 @@ fn main() {
             tunnels::tunnel_stop,
             tunnels::tunnel_list,
         ])
-        .run(tauri::generate_context!())
-        .expect("erreur au lancement de HarakaTS");
+        .build(tauri::generate_context!())
+        .expect("erreur au lancement de HarakaTS")
+        .run(|app, event| {
+            // Fermeture : dernière copie externe si des modifications ne sont pas encore copiées.
+            if let tauri::RunEvent::Exit = event {
+                auto_backup::flush_on_exit(app);
+            }
+        });
 }
 
 /// `--data-dir <chemin>` > mode portable (marqueur à côté du binaire) > XDG.

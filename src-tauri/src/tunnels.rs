@@ -11,6 +11,7 @@ use serde::Deserialize;
 use tauri::{AppHandle, Emitter, Manager, State};
 
 use crate::state::AppState;
+use crate::sync::lock;
 
 type CmdResult<T> = Result<T, String>;
 
@@ -20,13 +21,18 @@ fn err<E: std::fmt::Display>(e: E) -> String {
 
 /// Pont événements du `TunnelManager` -> webview (`tunnel://state`).
 pub fn spawn_forwarder(app: AppHandle) {
-    let rx = app.state::<AppState>().tunnel_events.lock().unwrap().take();
+    let rx = lock(&app.state::<AppState>().tunnel_events).take();
     let Some(mut rx) = rx else {
         return;
     };
     tauri::async_runtime::spawn(async move {
         while let Some(ev) = rx.recv().await {
-            let _ = app.emit("tunnel://state", &ev);
+            if let Err(e) = app.emit("tunnel://state", &ev) {
+                tracing::warn!(
+                    event = "tunnel://state",
+                    "émission d'événement échouée : {e}"
+                );
+            }
         }
     });
 }
@@ -70,12 +76,17 @@ fn audit(state: &AppState, event: &str, info: &TunnelInfo) {
         TunnelKind::Remote => "remote",
         TunnelKind::Dynamic => "dynamic",
     };
-    let _ = haraka_core::audit::append(
+    if let Err(e) = haraka_core::audit::append(
         &state.data_dir,
         event,
         None,
         Some(&format!("kind={kind} port={}", info.bind_port)),
-    );
+    ) {
+        tracing::warn!(
+            action = "tunnel",
+            "écriture du journal d'audit échouée : {e}"
+        );
+    }
 }
 
 async fn start_def(state: &AppState, session: &str, def: TunnelDef) -> CmdResult<TunnelInfo> {
@@ -187,12 +198,17 @@ pub async fn auto_start(app: &AppHandle, sid: &str) {
         };
         if let Err(e) = result {
             tracing::warn!(session = %sid, tunnel = %spec.id, "démarrage automatique du tunnel : {e}");
-            let _ = app.emit(
+            if let Err(e) = app.emit(
                 "tunnel://state",
                 &TunnelEvent::Changed {
                     info: error_info(sid, &spec, e),
                 },
-            );
+            ) {
+                tracing::warn!(
+                    event = "tunnel://state",
+                    "émission d'événement échouée : {e}"
+                );
+            }
         }
     }
 }

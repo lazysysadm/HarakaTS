@@ -28,6 +28,10 @@ function settings(locale: string): Settings {
     session_log_encrypt: true,
     session_log_retention_days: 30,
     reconnect: { enabled: true, max_attempts: 8, backoff_max_s: 30 },
+    auto_backup_enabled: false,
+    auto_backup_dir: null,
+    auto_backup_keep: 10,
+    auto_backup_interval_min: 10,
   };
 }
 

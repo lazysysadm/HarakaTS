@@ -2,6 +2,7 @@
   import fuzzysort from "fuzzysort";
   import type { TreeDto } from "../api";
   import { t } from "../i18n.svelte";
+  import { trapFocus } from "../a11y";
 
   interface Props {
     tree: TreeDto;
@@ -63,8 +64,6 @@
     } else if (ev.key === "Enter") {
       ev.preventDefault();
       choose(results[active]);
-    } else if (ev.key === "Escape") {
-      onclose();
     }
   }
 </script>
@@ -75,7 +74,7 @@
   onclick={(ev) => { if (ev.target === ev.currentTarget) onclose(); }}
   onkeydown={(ev) => { if (ev.key === "Escape") onclose(); }}
 >
-  <div class="palette" role="dialog" tabindex="-1" aria-label={t("palette.placeholder")}>
+  <div class="palette" role="dialog" aria-modal="true" tabindex="-1" aria-label={t("palette.placeholder")} use:trapFocus={false}>
     <!-- svelte-ignore a11y_autofocus -->
     <input
       type="text"

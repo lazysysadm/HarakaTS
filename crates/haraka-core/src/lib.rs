@@ -3,6 +3,7 @@
 //! se teste en CI sans webview (critère d'acceptation n°1 : export A → import B).
 
 pub mod audit;
+pub mod auto_backup;
 pub mod autolock;
 pub mod crypto;
 pub mod effective;

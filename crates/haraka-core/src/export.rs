@@ -594,7 +594,7 @@ pub fn apply(
                     .folders
                     .iter()
                     .position(|x| x.id == original)
-                    .unwrap();
+                    .ok_or(Error::NotFound("dossier à remplacer (fusion d'import)"))?;
                 merged.folders[pos] = f;
                 counts.folders += 1;
             }
@@ -667,7 +667,7 @@ pub fn apply(
                     .credentials
                     .iter()
                     .position(|x| x.id == original)
-                    .unwrap();
+                    .ok_or(Error::NotFound("identifiant à remplacer (fusion d'import)"))?;
                 merged.credentials[pos] = c;
             }
             _ => merged.credentials.push(c),
@@ -694,7 +694,7 @@ pub fn apply(
                     .connections
                     .iter()
                     .position(|x| x.id == original)
-                    .unwrap();
+                    .ok_or(Error::NotFound("connexion à remplacer (fusion d'import)"))?;
                 merged.connections[pos] = c;
                 counts.connections += 1;
             }
@@ -739,7 +739,11 @@ pub fn apply(
         m.id = new_id;
         match decision {
             Decision::Replace => {
-                let pos = merged.macros.iter().position(|x| x.id == original).unwrap();
+                let pos = merged
+                    .macros
+                    .iter()
+                    .position(|x| x.id == original)
+                    .ok_or(Error::NotFound("macro à remplacer (fusion d'import)"))?;
                 merged.macros[pos] = m;
             }
             _ => merged.macros.push(m),

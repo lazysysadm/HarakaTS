@@ -31,6 +31,7 @@ use haraka_core::model::TunnelSpec;
 
 use crate::error::{Result, SshError};
 use crate::session::{SessionManager, SshHandler};
+use crate::sync::lock;
 
 /// Connexions simultanées maximales par tunnel.
 pub const MAX_CONNECTIONS: usize = 256;
@@ -163,7 +164,7 @@ struct Status {
 
 impl Shared {
     fn info(&self) -> TunnelInfo {
-        let st = self.status.lock().unwrap();
+        let st = lock(&self.status);
         TunnelInfo {
             id: self.def.id.clone(),
             session: self.session.clone(),
@@ -181,7 +182,7 @@ impl Shared {
     }
 
     fn set_state(&self, state: TunnelState, error: Option<String>, port: Option<u16>) {
-        let mut st = self.status.lock().unwrap();
+        let mut st = lock(&self.status);
         st.state = state;
         st.error = error;
         if let Some(p) = port {
@@ -353,11 +354,7 @@ impl TunnelManager {
 
     /// Tunnels vivants (tous états), triés par session puis identifiant.
     pub fn list(&self) -> Vec<TunnelInfo> {
-        let mut v: Vec<TunnelInfo> = self
-            .inner
-            .tunnels
-            .lock()
-            .unwrap()
+        let mut v: Vec<TunnelInfo> = lock(&self.inner.tunnels)
             .values()
             .map(|e| e.shared.info())
             .collect();
@@ -397,7 +394,7 @@ impl TunnelManager {
         });
         let (stop_tx, stop_rx) = watch::channel(false);
         let stale = {
-            let mut map = self.inner.tunnels.lock().unwrap();
+            let mut map = lock(&self.inner.tunnels);
             let mut stale = None;
             if let Some(existing) = map.get(&key) {
                 let alive = existing.shared.info().state != TunnelState::Error
@@ -430,7 +427,7 @@ impl TunnelManager {
         match setup(session, &shared, &handle, &registry).await {
             Ok((runner, port)) => {
                 let leftover = {
-                    let mut map = self.inner.tunnels.lock().unwrap();
+                    let mut map = lock(&self.inner.tunnels);
                     match map.get_mut(&key) {
                         Some(e) if e.generation == generation => {
                             shared.set_state(TunnelState::Listening, None, Some(port));
@@ -467,11 +464,7 @@ impl TunnelManager {
 
     /// Arrête un tunnel (port libéré et connexions fermées au retour).
     pub async fn stop(&self, session: &str, id: &str) -> Result<()> {
-        let entry = self
-            .inner
-            .tunnels
-            .lock()
-            .unwrap()
+        let entry = lock(&self.inner.tunnels)
             .remove(&(session.to_string(), id.to_string()))
             .ok_or_else(|| SshError::Tunnel("tunnel introuvable".into()))?;
         shutdown_entry(entry).await;
@@ -484,7 +477,7 @@ impl TunnelManager {
 
     /// Arrête tous les tunnels de toutes les sessions (verrouillage du coffre).
     pub async fn stop_everything(&self) {
-        let keys: Vec<Key> = self.inner.tunnels.lock().unwrap().keys().cloned().collect();
+        let keys: Vec<Key> = lock(&self.inner.tunnels).keys().cloned().collect();
         for (session, id) in keys {
             let _ = self.stop(&session, &id).await;
         }
@@ -492,11 +485,7 @@ impl TunnelManager {
 
     /// Arrête tous les tunnels d'une session ; retourne leur nombre.
     pub async fn stop_all(&self, session: &str) -> usize {
-        let ids: Vec<String> = self
-            .inner
-            .tunnels
-            .lock()
-            .unwrap()
+        let ids: Vec<String> = lock(&self.inner.tunnels)
             .keys()
             .filter(|(s, _)| s == session)
             .map(|(_, id)| id.clone())
@@ -553,7 +542,7 @@ async fn setup(
             if requested != 0 {
                 // Port déjà redirigé par un autre tunnel de la session : ne pas
                 // écraser sa route.
-                let mut reg = registry.lock().unwrap();
+                let mut reg = lock(registry);
                 if reg.contains_key(&key) {
                     return Err(refused());
                 }
@@ -566,7 +555,7 @@ async fn setup(
             .await;
             let forget = || {
                 if requested != 0 {
-                    registry.lock().unwrap().remove(&key);
+                    lock(registry).remove(&key);
                 }
             };
             let port = match reply {
@@ -594,7 +583,7 @@ async fn setup(
                 }
             };
             if port != requested {
-                let mut reg = registry.lock().unwrap();
+                let mut reg = lock(registry);
                 reg.remove(&(session.to_string(), requested));
                 reg.insert((session.to_string(), port), tx);
             }
@@ -621,10 +610,7 @@ async fn teardown(
         bind_addr, port, ..
     } = runner
     {
-        registry
-            .lock()
-            .unwrap()
-            .remove(&(session.to_string(), *port));
+        lock(registry).remove(&(session.to_string(), *port));
         if !handle.is_closed() {
             let _ = tokio::time::timeout(
                 CANCEL_TIMEOUT,
@@ -700,7 +686,7 @@ async fn run(
     set.shutdown().await;
     drop(runner);
     let removed = {
-        let mut map = inner.tunnels.lock().unwrap();
+        let mut map = lock(&inner.tunnels);
         if map.get(&key).is_some_and(|e| e.generation == generation) {
             map.remove(&key);
             true

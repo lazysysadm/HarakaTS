@@ -9,6 +9,7 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
+use crate::sync::lock;
 use haraka_core::DataDir;
 use serde::{Deserialize, Serialize};
 use tauri::{LogicalSize, Manager, WebviewWindow, WindowEvent};
@@ -95,11 +96,11 @@ fn track(window: WebviewWindow, dd: DataDir, initial: Option<WindowState>) {
             let f = win.scale_factor().unwrap_or(1.0);
             let (w, h) = (f64::from(size.width) / f, f64::from(size.height) / f);
             if w >= MIN_W && h >= MIN_H {
-                *normal.lock().unwrap() = (w, h);
+                *lock(&normal) = (w, h);
             }
         }
         WindowEvent::CloseRequested { .. } | WindowEvent::Destroyed => {
-            let (width, height) = *normal.lock().unwrap();
+            let (width, height) = *lock(&normal);
             save(
                 &dd,
                 &WindowState {

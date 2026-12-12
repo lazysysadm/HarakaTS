@@ -294,3 +294,12 @@ Personal project under construction: no bug bounty program. Eventually a securit
 will be published in this file (placeholder: `security@<project domain>` — **do not
 publish a personal address**). A 90-day coordinated disclosure policy is considered for
 the public v1.
+
+## 11. Verifying a downloaded package
+
+Each GitHub release contains the `.deb` and `.rpm` packages, `SHA256SUMS` and `sbom.cdx.json` (list of the Rust and JS dependencies, CycloneDX format). The packages are built by GitHub Actions and come with a **signed provenance attestation** (GitHub artifact attestations, keyless signing, no key to manage).
+
+- Integrity: `sha256sum -c SHA256SUMS` in the folder of the downloaded files.
+- Provenance (the package really comes from this repository's `release.yml` workflow):
+  `gh attestation verify <package> --repo lazysysadm/HarakaTS`.
+- `SHA256SUMS` alone proves integrity, not origin: prefer the provenance check.

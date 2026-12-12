@@ -7,6 +7,7 @@
   import ConnectionEditor from "./ConnectionEditor.svelte";
   import CredentialManager from "./CredentialManager.svelte";
   import Palette from "./Palette.svelte";
+  import { menuNav } from "../a11y";
   import SettingsPanel from "./SettingsPanel.svelte";
   import ExportImport from "./ExportImport.svelte";
   import AuditView from "./AuditView.svelte";
@@ -38,8 +39,15 @@
   // Multi-exec : panneau flottant non modal (l'interface reste utilisable).
   let mxOpen = $state(false);
   let menuOpen = $state(false);
-  function pick(action: () => void) {
+  let menuButton = $state<HTMLButtonElement | null>(null);
+  function closeMenu() {
     menuOpen = false;
+    menuButton?.focus();
+  }
+  function pick(action: () => void) {
+    // Le focus revient au bouton avant l'action : un dialogue qui s'ouvre
+    // mémorise ainsi un élément qui existe encore, et le lui rend à la fermeture.
+    closeMenu();
     action();
   }
   // Vue SFTP intégrée (non modale) : l'arbre et la barre d'outils restent utilisables.
@@ -236,10 +244,10 @@
 <div class="app-shell" class:tabs-mode={tabsMode} class:view-open={sftpVisible || editVisible || tunVisible}>
   <header class="toolbar card">
     <div class="menu-wrap">
-      <button type="button" class="secondary" class:active-view={menuOpen} aria-haspopup="menu" aria-expanded={menuOpen} onclick={() => (menuOpen = !menuOpen)}>☰ {t("dash.menu")}{#if multiExec.enabled} ●{/if}</button>
+      <button type="button" class="secondary" bind:this={menuButton} class:active-view={menuOpen} aria-haspopup="menu" aria-expanded={menuOpen} onclick={() => (menuOpen = !menuOpen)}>☰ {t("dash.menu")}{#if multiExec.enabled} ●{/if}</button>
       {#if menuOpen}
-        <div class="menu-backdrop" role="presentation" onclick={() => (menuOpen = false)}></div>
-        <div class="menu-panel card" role="menu">
+        <div class="menu-backdrop" role="presentation" onclick={closeMenu}></div>
+        <div class="menu-panel card" role="menu" use:menuNav={closeMenu}>
           <button type="button" role="menuitem" class:active-view={sftpVisible} onclick={() => pick(toggleSftp)}>📁 {t("tabs.sftp")}{#if activeTransferCount() > 0} ({activeTransferCount()}){/if}</button>
           <button type="button" role="menuitem" class:active-view={editVisible} onclick={() => pick(toggleEditor)}>📝 {t("edit.tab")}{#if docCount() > 0} ({docCount()}){/if}</button>
           <button type="button" role="menuitem" class:active-view={tunVisible} onclick={() => pick(toggleTunnels)}>🔀 {t("tunnel.tab")} ({liveTunnelCount()})</button>

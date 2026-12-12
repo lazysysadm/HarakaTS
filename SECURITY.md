@@ -294,3 +294,12 @@ Projet personnel en construction : pas de programme de bug bounty. À terme, un 
 sécurité sera publié dans ce fichier (placeholder : `security@<domaine du projet>` —
 **ne pas publier d'adresse personnelle**). Politique de divulgation coordonnée 90 jours
 envisagée pour la v1 publique.
+
+## 11. Vérifier un paquet téléchargé
+
+Chaque release GitHub contient les paquets `.deb` et `.rpm`, `SHA256SUMS` et `sbom.cdx.json` (liste des dépendances Rust et JS, format CycloneDX). Les paquets sont construits par GitHub Actions et accompagnés d'une **attestation de provenance signée** (GitHub artifact attestations, signature sans clé à gérer).
+
+- Intégrité : `sha256sum -c SHA256SUMS` dans le dossier des fichiers téléchargés.
+- Provenance (le paquet vient bien du workflow `release.yml` de ce dépôt) :
+  `gh attestation verify <paquet> --repo lazysysadm/HarakaTS`.
+- Le `SHA256SUMS` seul prouve l'intégrité, pas l'origine : préférer la vérification de provenance.

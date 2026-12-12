@@ -21,6 +21,7 @@ use secrecy::ExposeSecret;
 use tauri::{AppHandle, Manager, State};
 
 use crate::state::{AppState, InputHandle, M7State, MacroEntry};
+use crate::sync::lock;
 
 type CmdResult<T> = Result<T, String>;
 
@@ -107,12 +108,17 @@ async fn input_of(state: &AppState, session: &str) -> CmdResult<InputHandle> {
 }
 
 fn audit_send(state: &AppState, session: &str, macro_id: &str, via: &str) {
-    let _ = haraka_core::audit::append(
+    if let Err(e) = haraka_core::audit::append(
         &state.data_dir,
         "macro_send",
         Some(session),
         Some(&format!("macro={macro_id}, via={via}")),
-    );
+    ) {
+        tracing::warn!(
+            action = "macro_send",
+            "écriture du journal d'audit échouée : {e}"
+        );
+    }
 }
 
 /// Action explicite « afficher » : le contenu sort une seule fois, journalisé.
@@ -140,8 +146,14 @@ pub async fn macro_preview(state: State<'_, AppState>, id: String) -> CmdResult<
     let inner = state.inner.lock().await;
     let vault = inner.vault.as_ref().ok_or(LOCKED)?;
     let loaded = load(vault, &id)?;
-    let _ =
-        haraka_core::audit::append(vault.data_dir(), "macro_reveal", Some(&id), Some("preview"));
+    if let Err(e) =
+        haraka_core::audit::append(vault.data_dir(), "macro_reveal", Some(&id), Some("preview"))
+    {
+        tracing::warn!(
+            action = "macro_reveal",
+            "écriture du journal d'audit échouée : {e}"
+        );
+    }
     Ok(MacroPreview {
         preview: haraka_core::paste::paste_preview(&loaded.content),
         lines: haraka_core::macros::split_lines(&loaded.content)
@@ -258,13 +270,7 @@ pub async fn run_startup_snippet(app: &AppHandle, sid: &str) {
         }
     };
     // Une seule fois par session : les reconnexions automatiques ne le rejouent pas.
-    if !state
-        .m7
-        .startup_done
-        .lock()
-        .unwrap()
-        .insert(sid.to_string())
-    {
+    if !lock(&state.m7.startup_done).insert(sid.to_string()) {
         return;
     }
     tokio::time::sleep(std::time::Duration::from_millis(STARTUP_DELAY_MS)).await;
@@ -279,19 +285,24 @@ pub async fn run_startup_snippet(app: &AppHandle, sid: &str) {
             );
             crate::vte::feed(&win, format!("\r\n\x1b[33m{note}\x1b[0m\r\n"));
         }
-        let _ = haraka_core::audit::append(
+        if let Err(e) = haraka_core::audit::append(
             &state.data_dir,
             "macro_startup_skipped",
             Some(sid),
             Some(&format!("macro={macro_id}")),
-        );
+        ) {
+            tracing::warn!(
+                action = "macro_startup_skipped",
+                "écriture du journal d'audit échouée : {e}"
+            );
+        }
         return;
     }
     let input = match input_of(&state, sid).await {
         Ok(i) => i,
         Err(e) => {
             tracing::debug!(session = %sid, "snippet de démarrage non envoyé : {e}");
-            state.m7.startup_done.lock().unwrap().remove(sid);
+            lock(&state.m7.startup_done).remove(sid);
             return;
         }
     };

@@ -33,6 +33,7 @@ use tokio::sync::{Semaphore, mpsc};
 use crate::error::{Result, SshError};
 use crate::session::SessionManager;
 use crate::sftp::{base_name, is_fatal, join};
+use crate::sync::lock;
 
 /// Taille des blocs lus/écrits.
 const CHUNK: usize = 64 * 1024;
@@ -156,8 +157,8 @@ impl Job {
     fn snapshot(&self) -> TransferInfo {
         let done = self.done.load(Ordering::Relaxed);
         let total = self.total.load(Ordering::Relaxed);
-        let state = *self.state.lock().unwrap();
-        let bps = match *self.started.lock().unwrap() {
+        let state = *lock(&self.state);
+        let bps = match *lock(&self.started) {
             Some(t0) if state == TransferState::Running => {
                 let secs = t0.elapsed().as_secs_f64().max(0.001);
                 let moved = done.saturating_sub(self.base.load(Ordering::Relaxed));
@@ -174,14 +175,14 @@ impl Job {
             dest_dir: self.spec.dest_dir.clone(),
             name: base_name_any(&self.spec.source),
             state,
-            error: self.error.lock().unwrap().clone(),
+            error: lock(&self.error).clone(),
             done,
             total,
             files_done: self.files_done.load(Ordering::Relaxed),
             files_total: self.files_total.load(Ordering::Relaxed),
             bps,
             eta_s,
-            current: self.current.lock().unwrap().clone(),
+            current: lock(&self.current).clone(),
         }
     }
 }
@@ -249,10 +250,10 @@ impl TransferManager {
     }
 
     fn set_state(&self, job: &Job, state: TransferState, error: Option<String>) {
-        *job.state.lock().unwrap() = state;
-        *job.error.lock().unwrap() = error;
+        *lock(&job.state) = state;
+        *lock(&job.error) = error;
         if state != TransferState::Running {
-            *job.current.lock().unwrap() = None;
+            *lock(&job.current) = None;
         }
         self.emit(job);
     }
@@ -276,7 +277,7 @@ impl TransferManager {
             error: Mutex::new(None),
             current: Mutex::new(None),
         });
-        self.jobs.lock().unwrap().insert(id, job.clone());
+        lock(&self.jobs).insert(id, job.clone());
         self.emit(&job);
         self.launch(job);
         id
@@ -289,13 +290,13 @@ impl TransferManager {
     }
 
     fn get(&self, id: u64) -> Option<Arc<Job>> {
-        self.jobs.lock().unwrap().get(&id).cloned()
+        lock(&self.jobs).get(&id).cloned()
     }
 
     /// Pause : arrêt propre, `.part` conservé.
     pub fn pause(&self, id: u64) {
         let Some(job) = self.get(id) else { return };
-        let state = *job.state.lock().unwrap();
+        let state = *lock(&job.state);
         match state {
             TransferState::Running => job.ctl.store(CTL_PAUSE, Ordering::SeqCst),
             TransferState::Queued => {
@@ -310,7 +311,7 @@ impl TransferManager {
     /// Reprise d'un job en pause ou en erreur (repart du `.part`).
     pub fn resume(self: &Arc<Self>, id: u64) {
         let Some(job) = self.get(id) else { return };
-        let state = *job.state.lock().unwrap();
+        let state = *lock(&job.state);
         if matches!(state, TransferState::Paused | TransferState::Error) {
             job.ctl.store(CTL_RUN, Ordering::SeqCst);
             self.set_state(&job, TransferState::Queued, None);
@@ -321,7 +322,7 @@ impl TransferManager {
     /// Annulation : le `.part` du fichier en cours est supprimé.
     pub fn cancel(&self, id: u64) {
         let Some(job) = self.get(id) else { return };
-        let state = *job.state.lock().unwrap();
+        let state = *lock(&job.state);
         match state {
             TransferState::Running => job.ctl.store(CTL_CANCEL, Ordering::SeqCst),
             TransferState::Queued | TransferState::Paused | TransferState::Error => {
@@ -333,22 +334,16 @@ impl TransferManager {
     }
 
     pub fn list(&self) -> Vec<TransferInfo> {
-        let mut v: Vec<TransferInfo> = self
-            .jobs
-            .lock()
-            .unwrap()
-            .values()
-            .map(|j| j.snapshot())
-            .collect();
+        let mut v: Vec<TransferInfo> = lock(&self.jobs).values().map(|j| j.snapshot()).collect();
         v.sort_by_key(|i| i.id);
         v
     }
 
     /// Retire de la liste les jobs terminés, annulés ou en erreur.
     pub fn clear_finished(&self) {
-        self.jobs.lock().unwrap().retain(|_, j| {
+        lock(&self.jobs).retain(|_, j| {
             !matches!(
-                *j.state.lock().unwrap(),
+                *lock(&j.state),
                 TransferState::Done | TransferState::Cancelled | TransferState::Error
             )
         });
@@ -366,7 +361,7 @@ impl TransferManager {
             CTL_PAUSE => return self.set_state(&job, TransferState::Paused, None),
             _ => {}
         }
-        *job.started.lock().unwrap() = Some(Instant::now());
+        *lock(&job.started) = Some(Instant::now());
         job.done.store(0, Ordering::SeqCst);
         job.base.store(0, Ordering::SeqCst);
         job.files_done.store(0, Ordering::SeqCst);
@@ -412,7 +407,7 @@ impl TransferManager {
                 ensure_dir(&sftp, job.spec.direction, &item.dst).await?;
                 continue;
             }
-            *job.current.lock().unwrap() = Some(base_name(&item.dst).to_string());
+            *lock(&job.current) = Some(base_name(&item.dst).to_string());
             let flow = match job.spec.direction {
                 Direction::Download => self.download_file(&sftp, job, item).await?,
                 Direction::Upload => self.upload_file(&sftp, job, item).await?,
@@ -430,7 +425,7 @@ impl TransferManager {
 
     fn progress(&self, job: &Job, n: u64) {
         job.done.fetch_add(n, Ordering::Relaxed);
-        let mut last = job.last_emit.lock().unwrap();
+        let mut last = lock(&job.last_emit);
         if last.is_none_or(|t| t.elapsed() >= EMIT_EVERY) {
             *last = Some(Instant::now());
             drop(last);

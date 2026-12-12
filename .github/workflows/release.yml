@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: write
+  # Signed build provenance (GitHub artifact attestations, keyless via OIDC).
+  id-token: write
+  attestations: write
 
 jobs:
   packages:
@@ -30,6 +33,16 @@ jobs:
           cargo run -p xtask -- version check
           want="v$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
           test "$want" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != ${want}"; exit 1; }
+      # Before any build: only the lock files exist, so the SBOM lists the real dependency set
+      # (Cargo.lock, pnpm-lock.yaml) and not build outputs or node_modules.
+      - name: SBOM (CycloneDX, Rust + JS dependencies)
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+          upload-artifact: false
+          upload-release-assets: false
       - name: icons and fixtures
         run: cargo run -p xtask -- all
       - name: install and build UI
@@ -42,6 +55,12 @@ jobs:
         run: cargo run -p xtask -- licenses
       - name: build .deb and .rpm
         run: pnpm tauri build --bundles deb,rpm
+      - name: build provenance attestation
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            target/release/bundle/deb/*.deb
+            target/release/bundle/rpm/*.rpm
       - name: checksums
         run: |
           cd target/release/bundle
@@ -51,4 +70,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${GITHUB_REF_NAME}" --title "HarakaTS ${GITHUB_REF_NAME}" \
-            --generate-notes target/release/bundle/deb/*.deb target/release/bundle/rpm/*.rpm SHA256SUMS
+            --generate-notes target/release/bundle/deb/*.deb target/release/bundle/rpm/*.rpm SHA256SUMS sbom.cdx.json

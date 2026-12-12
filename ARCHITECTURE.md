@@ -133,11 +133,16 @@ HarakaTS/
 │   │   ├── src/knownhosts/     # known_hosts interne + import système (entrées hashées)
 │   │   └── src/audit/          # journal d'audit local sans secrets
 │   └── haraka-ssh/             # backend de session SSH (dépend de haraka-core)
-│       ├── src/session/        # SessionBackend SSH, auth, host keys, jump hosts
+│       ├── src/session/        # SSH : types, manager (SessionManager), connect (auth, rebond, reconnexion), handler (host keys), agent
+│       ├── src/sync.rs         # helper `lock()` unique pour les Mutex (message de diagnostic uniforme)
 │       ├── src/tunnels/        # L / R / D (SOCKS5 minimal)
 │       ├── src/sftp/           # navigateur + moteur de transferts
 │       └── src/edit/           # édition distante (temp, watch, conflits, upload atomique)
 ├── src-tauri/                  # couche IPC mince : commandes, événements, capabilities
+│   ├── src/commands/           # commandes IPC par domaine : vault, tree, credentials, export_import, ui_misc
+│   ├── src/sessions/          # sessions côté Tauri : open (VTE), lifecycle, output (flux, journal, OSC 52), events, logs, agent
+│   ├── src/auto_backup.rs      # copie automatique optionnelle du coffre chiffré (planification, vidage au verrouillage/sortie)
+│   └── src/sync.rs             # helper `lock()` (même rôle que côté haraka-ssh)
 ├── ui/                         # Svelte 5 + Vite + TS strict
 │   └── src/lib/{tree,terminal,sftp,editor,dialogs,palette,state,i18n}/
 ├── tests/                      # fixtures imports, serveur SSH de test, scénarios CI

@@ -104,6 +104,11 @@ pub struct AppState {
         std::sync::Mutex<Option<tokio::sync::mpsc::UnboundedReceiver<haraka_ssh::TunnelEvent>>>,
     /// Renseigné au démarrage (setup) : événements UI émis hors commandes.
     pub app_handle: std::sync::OnceLock<tauri::AppHandle>,
+    /// Date de la dernière copie externe automatique (intervalle minimal).
+    pub last_auto_backup: std::sync::Mutex<Option<std::time::SystemTime>>,
+    /// Modifications enregistrées mais pas encore copiées (intervalle minimal en cours,
+    /// ou dernière copie en échec) : copiées au verrouillage et à la fermeture.
+    pub auto_backup_dirty: std::sync::atomic::AtomicBool,
     // Arc : les fenêtres VTE natives capturent ces tables pour leurs
     // callbacks clavier/resize, hors du cycle de vie des commandes IPC.
     pub session_io: Arc<Mutex<HashMap<String, SessionIo>>>,
@@ -134,6 +139,8 @@ impl AppState {
             tunnels,
             tunnel_events: std::sync::Mutex::new(Some(tunnel_events)),
             app_handle: std::sync::OnceLock::new(),
+            last_auto_backup: std::sync::Mutex::new(None),
+            auto_backup_dirty: std::sync::atomic::AtomicBool::new(false),
             session_io: Arc::new(Mutex::new(HashMap::new())),
             session_meta: Arc::new(Mutex::new(HashMap::new())),
             m7: M7State::default(),

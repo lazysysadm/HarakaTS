@@ -2,6 +2,13 @@
 
 Versions follow SemVer. The detailed history is in the table at the end of [MODE_D_EMPLOI.md](MODE_D_EMPLOI.md) (French) and [MODE_D_EMPLOI.en.md](MODE_D_EMPLOI.en.md).
 
+## 1.0.12
+- Optional automatic vault backup (Settings → "Automatic backup"): copies the encrypted vault file to a folder of your choice, with an adjustable number of copies and interval, and a final copy on lock and on exit. Disabled by default.
+- Keyboard accessibility: focus stays inside modal dialogs and the command palette; the main menu is fully keyboard-driven (arrows, Home, End, Tab, Escape). The settings dialog is now simply titled "Settings".
+- Errors that used to be silent (event emission, audit writes) are now logged as warnings, without secrets.
+- Security and dependencies: `p521` 0.14.1 (RUSTSEC-2026-0662), `serde` 1.0.230 and `pin-project-lite` 0.2.19 replace yanked versions. Release builds now publish a provenance attestation and an SBOM.
+- Internal: no `unwrap()` left in production code; large modules split without behavior change.
+
 ## 1.0.11
 - Language picker on the vault creation and unlock screens: choose the interface language (fr, en, it, de, es, pt) from the very first start. The choice is saved in the vault settings, so it also applies to the native terminal windows.
 - Removed the import from a proprietary third-party (Windows) tool; supported imports are `~/.ssh/config` and Remmina.
